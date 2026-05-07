@@ -2,149 +2,210 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🎉 מסיבת שאלות</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>🎉 מסיבת שאלות 2.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <style>
-:root {
-  --bg:#0a0a1a; --card:#15152a; --card2:#1c1c33;
-  --yellow:#f5e642; --pink:#ff6eb4; --cyan:#42e8f5;
-  --green:#42f578; --orange:#ff9a42; --red:#ff4d4d;
-  --text:#fff; --muted:#9090bb; --border:#2a2a4a;
+/* ═══ TOKENS ═══ */
+:root{
+  --bg:#09091a;--card:#13132a;--card2:#1a1a32;--border:#252545;
+  --yellow:#f5e642;--pink:#ff6eb4;--cyan:#42e8f5;
+  --green:#42f578;--orange:#ff9a42;--red:#ff4d4d;
+  --purple:#b06cff;--text:#f0f0ff;--muted:#8888bb;
 }
+
+/* ═══ RESET ═══ */
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow-x:hidden}
-body{font-family:'Rubik',sans-serif;background:var(--bg);color:var(--text);direction:rtl;min-height:100vh}
+html,body{height:100%;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body{font-family:'Rubik',sans-serif;background:var(--bg);color:var(--text);direction:rtl;min-height:100vh;overscroll-behavior:none}
+
+/* ═══ SCREENS ═══ */
 .screen{display:none;min-height:100vh;flex-direction:column}
 .screen.active{display:flex}
-.center-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;width:100%;max-width:500px;margin:0 auto}
-.host-col{flex:1;display:flex;flex-direction:column;align-items:center;padding:36px 28px;width:100%;max-width:960px;margin:0 auto;text-align:center}
+.center-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;width:100%;max-width:480px;margin:0 auto}
+.host-col{flex:1;display:flex;flex-direction:column;align-items:center;padding:32px 24px;width:100%;max-width:960px;margin:0 auto;text-align:center}
 
-/* ── BUTTONS ── */
-.btn{font-family:'Rubik',sans-serif;font-weight:900;border-radius:14px;padding:14px 24px;font-size:1.05rem;cursor:pointer;border:none;transition:transform .15s,box-shadow .15s;width:100%;display:block;text-align:center}
-.btn:disabled{opacity:.35;cursor:not-allowed;transform:none!important}
-.btn-y{background:var(--yellow);color:#0a0a1a}
-.btn-y:hover:not(:disabled){transform:scale(1.03);box-shadow:0 0 22px rgba(245,230,66,.5)}
+/* ═══ BUTTONS ═══ */
+.btn{font-family:'Rubik',sans-serif;font-weight:900;border-radius:14px;padding:14px 22px;font-size:1rem;cursor:pointer;border:none;transition:transform .15s,box-shadow .15s,opacity .15s;width:100%;display:block;text-align:center;letter-spacing:.02em}
+.btn:disabled{opacity:.32;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+.btn-y{background:var(--yellow);color:#09091a}
+.btn-y:hover:not(:disabled){transform:scale(1.035);box-shadow:0 0 26px rgba(245,230,66,.55)}
 .btn-p{background:var(--pink);color:#fff}
-.btn-p:hover:not(:disabled){transform:scale(1.03);box-shadow:0 0 22px rgba(255,110,180,.45)}
-.btn-c{background:var(--cyan);color:#0a0a1a}
-.btn-c:hover:not(:disabled){transform:scale(1.03);box-shadow:0 0 22px rgba(66,232,245,.4)}
+.btn-p:hover:not(:disabled){transform:scale(1.035);box-shadow:0 0 26px rgba(255,110,180,.5)}
+.btn-c{background:var(--cyan);color:#09091a}
+.btn-c:hover:not(:disabled){transform:scale(1.035);box-shadow:0 0 26px rgba(66,232,245,.45)}
+.btn-g{background:var(--green);color:#09091a}
+.btn-g:hover:not(:disabled){transform:scale(1.035);box-shadow:0 0 26px rgba(66,245,120,.45)}
 .btn-outline{background:transparent;color:var(--yellow);border:2px solid var(--yellow)}
 .btn-outline:hover:not(:disabled){background:rgba(245,230,66,.1)}
+.btn-sm{padding:10px 18px;font-size:.88rem}
 
-/* ── INPUTS ── */
-.inp{background:var(--card2);border:2px solid var(--border);color:var(--text);border-radius:12px;padding:12px 16px;font-size:1rem;font-family:'Rubik',sans-serif;width:100%;outline:none;direction:rtl;transition:border-color .2s}
-.inp:focus{border-color:var(--yellow)}
-.ta{resize:none;min-height:120px}
+/* ═══ INPUTS ═══ */
+.inp{background:var(--card2);border:2px solid var(--border);color:var(--text);border-radius:12px;padding:12px 16px;font-size:1rem;font-family:'Rubik',sans-serif;width:100%;outline:none;direction:rtl;transition:border-color .2s,box-shadow .2s}
+.inp:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(245,230,66,.12)}
+.ta{resize:none;min-height:110px;line-height:1.55}
 
-/* ── CARDS ── */
+/* ═══ CARDS ═══ */
 .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px}
-.card-glow{box-shadow:0 0 28px rgba(245,230,66,.08),0 4px 20px rgba(0,0,0,.45)}
-.card-pink{border-color:rgba(255,110,180,.35);box-shadow:0 0 24px rgba(255,110,180,.12)}
-.card-cyan{border-color:rgba(66,232,245,.35)}
+.card-glow{box-shadow:0 0 32px rgba(245,230,66,.07),0 6px 24px rgba(0,0,0,.5)}
+.card-pink{border-color:rgba(255,110,180,.4);box-shadow:0 0 24px rgba(255,110,180,.12)}
+.card-cyan{border-color:rgba(66,232,245,.35);box-shadow:0 0 20px rgba(66,232,245,.1)}
+.card-purple{border-color:rgba(176,108,255,.4);box-shadow:0 0 24px rgba(176,108,255,.14)}
 
-/* ── ANSWER CARDS ── */
-.ans-card{background:var(--card2);border:2px solid var(--border);border-radius:14px;padding:16px;cursor:pointer;transition:all .18s;text-align:right}
-.ans-card:hover{border-color:var(--yellow);transform:translateY(-2px)}
+/* ═══ TIMER ═══ */
+.timer-wrap{position:relative;width:90px;height:90px;flex-shrink:0}
+.timer-wrap-sm{width:64px;height:64px}
+.timer-svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer-bg{fill:none;stroke:var(--border);stroke-width:7}
+.timer-ring{fill:none;stroke:var(--cyan);stroke-width:7;stroke-linecap:round;stroke-dasharray:251.3;stroke-dashoffset:0;transition:stroke-dashoffset .25s linear,stroke .5s}
+.timer-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.5rem;transition:color .3s}
+.timer-num-sm{font-size:1.05rem}
+.timer-danger .timer-num{color:var(--red);animation:t-pulse .5s ease-in-out infinite alternate}
+.timer-danger .timer-ring{stroke:var(--red)}
+.timer-warn .timer-ring{stroke:var(--orange)}
+@keyframes t-pulse{from{transform:scale(1)}to{transform:scale(1.15)}}
+
+/* ═══ ANSWER CARDS ═══ */
+.ans-card{background:var(--card2);border:2px solid var(--border);border-radius:14px;padding:16px 18px;cursor:pointer;transition:all .18s;text-align:right;position:relative;overflow:hidden}
+.ans-card:hover{border-color:var(--yellow);transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.35)}
 .ans-card.selected{border-color:var(--pink);background:rgba(255,110,180,.1)}
+.ans-card.voted-correct{border-color:var(--green);background:rgba(66,245,120,.1)}
+.ans-card.voted-wrong{border-color:var(--red);background:rgba(255,77,77,.08)}
 
-/* ── GAME CARDS ── */
-.game-card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px;cursor:pointer;transition:all .22s;text-align:center}
-.game-card:hover{transform:translateY(-5px);border-color:var(--yellow);box-shadow:0 10px 32px rgba(245,230,66,.18)}
+/* ═══ GAME CARDS ═══ */
+.game-card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px;cursor:pointer;transition:all .22s;text-align:center;position:relative;overflow:hidden}
+.game-card::before{content:'';position:absolute;inset:0;background:var(--hover-color,transparent);opacity:0;transition:opacity .2s}
+.game-card:hover::before{opacity:.07}
+.game-card:hover{transform:translateY(-6px);box-shadow:0 14px 36px rgba(0,0,0,.45)}
+.game-card:nth-child(1){--hover-color:var(--pink)}
+.game-card:nth-child(2){--hover-color:var(--cyan)}
+.game-card:nth-child(3){--hover-color:var(--orange)}
+.game-card:nth-child(4){--hover-color:var(--purple)}
 
-/* ── RANK ITEMS ── */
-.rank-item{background:var(--card2);border:2px solid var(--border);border-radius:12px;padding:12px 16px;cursor:pointer;transition:all .17s;display:flex;align-items:center;gap:12px}
-.rank-item:hover{border-color:var(--cyan)}
-.rank-item.ranked{border-color:var(--green)}
-.rank-num{width:34px;height:34px;border-radius:50%;background:var(--border);color:var(--text);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;transition:all .2s}
+/* ═══ RANK ITEMS ═══ */
+.rank-item{background:var(--card2);border:2px solid var(--border);border-radius:12px;padding:13px 16px;cursor:pointer;transition:all .17s;display:flex;align-items:center;gap:12px;user-select:none}
+.rank-item:hover{border-color:var(--cyan);transform:translateX(-3px)}
+.rank-item.ranked{border-color:var(--green);background:rgba(66,245,120,.07)}
+.rank-item.rank-correct{border-color:var(--green)!important;background:rgba(66,245,120,.12)!important}
+.rank-item.rank-wrong{border-color:var(--red)!important;background:rgba(255,77,77,.08)!important}
+.rank-num{width:34px;height:34px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.88rem;flex-shrink:0;transition:all .2s}
 
-/* ── CHIPS & BADGES ── */
-.chip{display:inline-flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--border);border-radius:50px;padding:8px 14px;font-size:.88rem}
-.badge{display:inline-block;padding:4px 12px;border-radius:50px;font-size:.75rem;font-weight:700;letter-spacing:.06em}
-.badge-y{background:var(--yellow);color:#0a0a1a}
+/* ═══ SPEED BADGE ═══ */
+.speed-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(245,230,66,.15);border:1px solid rgba(245,230,66,.35);border-radius:20px;padding:4px 10px;font-size:.75rem;font-weight:700;color:var(--yellow)}
+
+/* ═══ AWARD CARD ═══ */
+.award-card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px 22px;display:flex;align-items:center;gap:16px;margin-bottom:12px;transition:all .3s}
+.award-card.a-yellow{border-color:var(--yellow);box-shadow:0 0 24px rgba(245,230,66,.18)}
+.award-card.a-pink{border-color:var(--pink);box-shadow:0 0 24px rgba(255,110,180,.18)}
+.award-card.a-cyan{border-color:var(--cyan);box-shadow:0 0 24px rgba(66,232,245,.18)}
+.award-card.a-purple{border-color:var(--purple);box-shadow:0 0 24px rgba(176,108,255,.18)}
+.award-emoji{font-size:2.8rem;flex-shrink:0;filter:drop-shadow(0 0 8px rgba(255,255,255,.3))}
+
+/* ═══ CHIPS & BADGES ═══ */
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--border);border-radius:50px;padding:7px 13px;font-size:.85rem}
+.badge{display:inline-block;padding:5px 13px;border-radius:50px;font-size:.78rem;font-weight:700;letter-spacing:.05em}
+.badge-y{background:var(--yellow);color:#09091a}
 .badge-p{background:var(--pink);color:#fff}
-.badge-c{background:var(--cyan);color:#0a0a1a}
+.badge-c{background:var(--cyan);color:#09091a}
+.badge-g{background:var(--green);color:#09091a}
+.badge-pr{background:var(--purple);color:#fff}
 
-/* ── EMOJI PICKER ── */
-.emoji-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.emj-btn{font-size:1.5rem;background:var(--card2);border:2px solid transparent;border-radius:10px;padding:8px 4px;cursor:pointer;transition:all .15s;text-align:center}
-.emj-btn:hover{border-color:var(--yellow);transform:scale(1.1)}
+/* ═══ EMOJI PICKER ═══ */
+.emoji-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.emj-btn{font-size:1.45rem;background:var(--card2);border:2px solid transparent;border-radius:10px;padding:8px 4px;cursor:pointer;transition:all .14s;text-align:center;line-height:1}
+.emj-btn:hover{border-color:var(--yellow);transform:scale(1.12)}
 .emj-btn.sel{border-color:var(--pink);background:rgba(255,110,180,.2)}
 
-/* ── LEADERBOARD ── */
-.lb-row{display:flex;align-items:center;gap:14px;background:var(--card2);border-radius:12px;padding:12px 16px;margin-bottom:8px}
-.prog-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:4px}
-.prog-fill{height:100%;background:linear-gradient(90deg,var(--yellow),var(--pink));border-radius:3px;transition:width 1s ease}
+/* ═══ LEADERBOARD ═══ */
+.lb-row{display:flex;align-items:center;gap:14px;background:var(--card2);border-radius:12px;padding:13px 16px;margin-bottom:8px;border:1px solid var(--border)}
+.lb-row.lb-1st{border-color:var(--yellow);box-shadow:0 0 20px rgba(245,230,66,.2)}
+.lb-row.lb-2nd{border-color:var(--muted)}
+.prog-bar{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:4px}
+.prog-fill{height:100%;border-radius:3px;transition:width 1.2s ease}
 
-/* ── DOTS ── */
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--yellow);margin:0 4px}
+/* ═══ MISC ═══ */
+.err-box{background:rgba(255,60,60,.12);border:1px solid rgba(255,60,60,.3);border-radius:10px;padding:10px 14px;font-size:.85rem;color:#ff9999}
+.hdr{position:sticky;top:0;background:rgba(9,9,26,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;z-index:50;gap:10px}
+.q-box{background:var(--card2);border:2px solid rgba(245,230,66,.25);border-radius:16px;padding:18px 20px}
+.players-wrap{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+.room-code{font-size:4.2rem;font-weight:900;letter-spacing:.3em;color:var(--yellow);text-shadow:0 0 36px rgba(245,230,66,.75)}
+.h-title{font-size:2.5rem;font-weight:900;line-height:1.1}
+.h-q{font-size:1.6rem;font-weight:700;line-height:1.5}
+.mute-btn{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:1.1rem;flex-shrink:0;transition:all .15s}
+.mute-btn:hover{border-color:var(--yellow)}
+
+/* ═══ DOTS ═══ */
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--yellow);margin:0 3px;animation:dot-pulse 1.4s ease-in-out infinite}
 .dot:nth-child(2){animation-delay:.2s}
 .dot:nth-child(3){animation-delay:.4s}
+@keyframes dot-pulse{0%,80%,100%{transform:scale(.5);opacity:.3}40%{transform:scale(1);opacity:1}}
 
-/* ── ROOM CODE ── */
-.room-code{font-size:4.5rem;font-weight:900;letter-spacing:.25em;color:var(--yellow);text-shadow:0 0 32px rgba(245,230,66,.7)}
-
-/* ── MISC ── */
-.err-box{background:rgba(255,60,60,.12);border:1px solid rgba(255,60,60,.35);border-radius:10px;padding:10px 14px;font-size:.88rem;color:#ff9999}
-.hdr{position:sticky;top:0;background:rgba(10,10,26,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;z-index:50}
-.q-box{background:var(--card2);border:2px solid rgba(245,230,66,.3);border-radius:16px;padding:20px}
-.players-wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.confetti{position:fixed;pointer-events:none;z-index:999;border-radius:2px}
-
-/* ── ANIMATIONS ── */
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes bounce-in{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
-@keyframes slide-up{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
-@keyframes pulse-glow{0%,100%{opacity:1}50%{opacity:.55}}
-@keyframes dot-pulse{0%,80%,100%{transform:scale(.55);opacity:.35}40%{transform:scale(1);opacity:1}}
+/* ═══ ANIMATIONS ═══ */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@keyframes bounce-in{0%{transform:scale(.5);opacity:0}65%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes slide-up{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes slide-in-r{from{transform:translateX(20px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes glow-pulse{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes award-pop{0%{transform:scale(0) rotate(-10deg);opacity:0}70%{transform:scale(1.08) rotate(2deg)}100%{transform:scale(1) rotate(0);opacity:1}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
-.a-float{animation:float 3s ease-in-out infinite}
-.a-bounce{animation:bounce-in .5s ease-out forwards}
-.a-slide{animation:slide-up .4s ease-out forwards}
-.a-pulse{animation:pulse-glow 2s ease-in-out infinite}
-.dot{animation:dot-pulse 1.4s ease-in-out infinite}
 
-/* Radial bg decoration */
+.a-float{animation:float 3s ease-in-out infinite}
+.a-bounce{animation:bounce-in .55s ease-out forwards}
+.a-slide{animation:slide-up .4s ease-out both}
+.a-slide-r{animation:slide-in-r .4s ease-out both}
+.a-glow{animation:glow-pulse 2s ease-in-out infinite}
+.a-award{animation:award-pop .6s ease-out both}
+
+/* ═══ BG DECORATION ═══ */
 .bg-dec{position:fixed;inset:0;background:
-  radial-gradient(ellipse at 20% 40%,rgba(245,230,66,.05) 0%,transparent 55%),
-  radial-gradient(ellipse at 80% 15%,rgba(255,110,180,.05) 0%,transparent 55%),
-  radial-gradient(ellipse at 60% 80%,rgba(66,232,245,.04) 0%,transparent 50%);
+  radial-gradient(ellipse at 15% 40%,rgba(245,230,66,.06) 0%,transparent 55%),
+  radial-gradient(ellipse at 85% 15%,rgba(255,110,180,.05) 0%,transparent 55%),
+  radial-gradient(ellipse at 55% 85%,rgba(66,232,245,.04) 0%,transparent 50%);
   pointer-events:none;z-index:0}
 .rel-z{position:relative;z-index:1}
 
-/* Host big text */
-.h-title{font-size:2.6rem;font-weight:900}
-.h-q{font-size:1.65rem;font-weight:700;line-height:1.45}
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
 
-/* scrollbar */
-::-webkit-scrollbar{width:5px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+/* ═══ MUTED TOGGLE ═══ */
+#mute-fab{position:fixed;bottom:18px;left:18px;z-index:200;background:var(--card);border:1px solid var(--border);border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);transition:all .2s}
+#mute-fab:hover{transform:scale(1.1);border-color:var(--yellow)}
 </style>
 </head>
 <body>
+
 <div class="bg-dec"></div>
+<button id="mute-fab" title="השתק/הפעל צלילים" onclick="SFX.toggle()">🔊</button>
 
 <!-- ══════════ LANDING ══════════ -->
 <div id="s-landing" class="screen active">
 <div class="center-col rel-z">
-  <div class="a-float" style="font-size:4.5rem;margin-bottom:10px">🎉</div>
-  <h1 style="font-size:2.8rem;font-weight:900;text-align:center;color:var(--yellow);text-shadow:0 0 28px rgba(245,230,66,.6);margin-bottom:6px">מסיבת שאלות</h1>
-  <p style="color:var(--muted);text-align:center;margin-bottom:36px">המשחק שישגע את כולם 🤯</p>
+  <div class="a-float" style="font-size:4.8rem;margin-bottom:8px">🎉</div>
+  <h1 style="font-size:3rem;font-weight:900;text-align:center;color:var(--yellow);text-shadow:0 0 32px rgba(245,230,66,.65);margin-bottom:4px">מסיבת שאלות</h1>
+  <p style="color:var(--muted);text-align:center;margin-bottom:6px">גרסה 2.0</p>
+  <div style="display:flex;gap:8px;margin-bottom:32px">
+    <span class="badge badge-y">⏱️ טיימר</span>
+    <span class="badge badge-p">🔊 צלילים</span>
+    <span class="badge badge-c">🏆 תארים</span>
+  </div>
 
   <div class="card card-glow" style="width:100%;margin-bottom:14px">
-    <div style="font-size:1.1rem;font-weight:700;margin-bottom:6px">🏠 צור חדר חדש</div>
-    <p style="color:var(--muted);font-size:.85rem;margin-bottom:16px">שים את המשחק על המסך הגדול ואת הקוד על הפלאפון</p>
+    <div style="font-size:1.1rem;font-weight:700;margin-bottom:5px">🏠 צור חדר חדש</div>
+    <p style="color:var(--muted);font-size:.82rem;margin-bottom:16px">שים את המשחק על המסך הגדול — חברים מצטרפים מהפלאפון</p>
     <button class="btn btn-y" onclick="App.createRoom()">צור חדר</button>
   </div>
 
   <div class="card card-glow" style="width:100%">
     <div style="font-size:1.1rem;font-weight:700;margin-bottom:14px">📱 הצטרף לחדר</div>
-    <input id="join-code" class="inp" placeholder="קוד חדר (4 אותיות)" maxlength="4"
-      style="text-align:center;font-size:1.8rem;font-weight:900;letter-spacing:.25em;text-transform:uppercase;margin-bottom:10px"
+    <input id="join-code" class="inp"
+      placeholder="קוד חדר (4 אותיות)"
+      maxlength="4"
+      style="text-align:center;font-size:1.9rem;font-weight:900;letter-spacing:.3em;text-transform:uppercase;margin-bottom:10px"
       oninput="this.value=this.value.toUpperCase()"
       onkeydown="if(event.key==='Enter')App.joinRoom()">
     <div id="join-err" class="err-box" style="display:none;margin-bottom:10px"></div>
@@ -157,15 +218,15 @@ body{font-family:'Rubik',sans-serif;background:var(--bg);color:var(--text);direc
 <div id="s-name" class="screen">
 <div class="center-col rel-z">
   <div style="font-size:3rem;margin-bottom:8px">✍️</div>
-  <h2 style="font-size:1.9rem;font-weight:900;margin-bottom:4px">בחר את הדמות שלך</h2>
-  <p id="name-room-lbl" style="color:var(--muted);margin-bottom:28px">חדר: ----</p>
+  <h2 style="font-size:1.85rem;font-weight:900;margin-bottom:4px">בחר את הדמות שלך</h2>
+  <p id="name-room-lbl" style="color:var(--muted);margin-bottom:26px">חדר: ----</p>
 
   <div class="card card-glow" style="width:100%">
-    <label style="font-size:.82rem;font-weight:600;color:var(--muted);display:block;margin-bottom:6px">📛 שם המשחק שלך</label>
-    <input id="pname" class="inp" placeholder="למשל: מלך השאלות" maxlength="18" style="margin-bottom:20px"
+    <label style="font-size:.8rem;font-weight:700;color:var(--muted);display:block;margin-bottom:6px">📛 שם המשחק שלך</label>
+    <input id="pname" class="inp" placeholder="למשל: מלך השאלות 👑" maxlength="18" style="margin-bottom:20px"
       onkeydown="if(event.key==='Enter')App.submitPlayer()">
 
-    <label style="font-size:.82rem;font-weight:600;color:var(--muted);display:block;margin-bottom:10px">🎭 בחר אמוג'י</label>
+    <label style="font-size:.8rem;font-weight:700;color:var(--muted);display:block;margin-bottom:10px">🎭 בחר אמוג'י</label>
     <div class="emoji-grid" id="emoji-picker"></div>
 
     <div id="name-err" class="err-box" style="display:none;margin-top:12px"></div>
@@ -177,20 +238,21 @@ body{font-family:'Rubik',sans-serif;background:var(--bg);color:var(--text);direc
 <!-- ══════════ LOBBY HOST ══════════ -->
 <div id="s-lobby-host" class="screen">
 <div class="host-col rel-z">
-  <span class="badge badge-y" style="margin-bottom:14px">👑 מנחה</span>
+  <span class="badge badge-y" style="margin-bottom:12px">👑 מנחה</span>
   <div class="h-title" style="margin-bottom:6px">קוד להצטרפות</div>
-  <div class="room-code a-pulse" id="host-code">----</div>
-  <p style="color:var(--muted);margin-top:6px;margin-bottom:36px">שתף את הקוד עם כל החברים 📲</p>
+  <div class="room-code a-glow" id="host-code">----</div>
+  <p style="color:var(--muted);margin-top:6px;margin-bottom:34px">שתף את הקוד עם כל החברים 📲</p>
 
-  <div class="card card-glow" style="width:100%;max-width:700px;margin-bottom:28px">
-    <div style="font-size:1.05rem;font-weight:700;margin-bottom:14px">
-      👥 שחקנים מחוברים: <span id="pc">0</span>
+  <div class="card card-glow" style="width:100%;max-width:680px;margin-bottom:26px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <span style="font-size:1.05rem;font-weight:700">👥 שחקנים מחוברים: <span id="pc" style="color:var(--yellow)">0</span></span>
+      <span id="lobby-status-badge" class="badge" style="background:var(--border);color:var(--muted)">ממתין...</span>
     </div>
     <div class="players-wrap" id="lobby-grid"></div>
-    <p id="lobby-msg" style="color:var(--muted);font-size:.85rem;margin-top:14px">⏳ ממתין... נדרשים לפחות 2 שחקנים</p>
+    <p id="lobby-msg" style="color:var(--muted);font-size:.82rem;margin-top:14px">⏳ נדרשים לפחות 2 שחקנים</p>
   </div>
 
-  <button class="btn btn-y" style="max-width:380px;font-size:1.25rem;padding:18px" id="start-btn" onclick="App.startGameSelect()" disabled>
+  <button class="btn btn-y" style="max-width:380px;font-size:1.2rem;padding:17px" id="start-btn" onclick="App.startGameSelect()" disabled>
     🚀 התחל משחק!
   </button>
 </div>
@@ -199,12 +261,12 @@ body{font-family:'Rubik',sans-serif;background:var(--bg);color:var(--text);direc
 <!-- ══════════ LOBBY PLAYER ══════════ -->
 <div id="s-lobby-player" class="screen">
 <div class="center-col rel-z" style="text-align:center">
-  <div id="pav" class="a-float" style="font-size:5.5rem;margin-bottom:12px">😎</div>
+  <div id="pav" class="a-float" style="font-size:5.5rem;margin-bottom:10px">😎</div>
   <h2 id="pnm" style="font-size:2rem;font-weight:900;margin-bottom:6px">שחקן</h2>
-  <p style="color:var(--muted);margin-bottom:32px">חדר: <span id="proom" style="color:var(--yellow);font-weight:700">----</span></p>
+  <p style="color:var(--muted);margin-bottom:30px">חדר: <span id="proom" style="color:var(--yellow);font-weight:700">----</span></p>
 
-  <div class="card card-glow" style="width:100%;margin-bottom:24px">
-    <div style="font-size:2rem;margin-bottom:10px">⏳</div>
+  <div class="card card-glow" style="width:100%;margin-bottom:22px">
+    <div style="font-size:2.2rem;margin-bottom:10px">⏳</div>
     <p style="font-weight:700;font-size:1.1rem;margin-bottom:14px" id="lobby-p-msg">ממתין שהמנחה יתחיל...</p>
     <div><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
   </div>
@@ -219,193 +281,267 @@ body{font-family:'Rubik',sans-serif;background:var(--bg);color:var(--text);direc
 <!-- ══════════ GAME SELECTION ══════════ -->
 <div id="s-game-sel" class="screen">
 <div class="host-col rel-z">
-  <span class="badge badge-y" style="margin-bottom:14px">🎮 מנחה בלבד</span>
-  <div class="h-title" style="margin-bottom:8px">בחר משחק</div>
-  <p style="color:var(--muted);margin-bottom:32px">איזה משחק הפעם?</p>
+  <span class="badge badge-y" style="margin-bottom:12px">👑 מנחה בלבד</span>
+  <div class="h-title" style="margin-bottom:6px">בחר משחק</div>
+  <p style="color:var(--muted);margin-bottom:30px">מה מרגיש הלילה? 🤔</p>
 
-  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;width:100%;max-width:720px">
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;width:100%;max-width:700px">
     <div class="game-card" onclick="App.selectGame('confession')">
-      <div style="font-size:3.2rem;margin-bottom:10px">🤫</div>
-      <div style="font-size:1.25rem;font-weight:900;margin-bottom:6px">הווידוי</div>
-      <div style="font-size:.82rem;color:var(--muted)">ספר סוד מצחיק ותנחש מי כתב מה</div>
+      <div style="font-size:3rem;margin-bottom:10px">🤫</div>
+      <div style="font-size:1.2rem;font-weight:900;margin-bottom:5px">הווידוי</div>
+      <div style="font-size:.8rem;color:var(--muted)">ספר סוד מצחיק — נחש מי כתב מה</div>
+      <div style="margin-top:10px"><span class="badge badge-p">✍️ כתיבה</span></div>
     </div>
     <div class="game-card" onclick="App.selectGame('liar')">
-      <div style="font-size:3.2rem;margin-bottom:10px">🤥</div>
-      <div style="font-size:1.25rem;font-weight:900;margin-bottom:6px">שקרן מקצועי</div>
-      <div style="font-size:.82rem;color:var(--muted)">המצא עובדה מזויפת ותטעה את כולם</div>
+      <div style="font-size:3rem;margin-bottom:10px">🤥</div>
+      <div style="font-size:1.2rem;font-weight:900;margin-bottom:5px">שקרן מקצועי</div>
+      <div style="font-size:.8rem;color:var(--muted)">המצא עובדה מזויפת ותטעה את כולם</div>
+      <div style="margin-top:10px"><span class="badge badge-c">🔍 גילוי</span></div>
     </div>
     <div class="game-card" onclick="App.selectGame('ranking')">
-      <div style="font-size:3.2rem;margin-bottom:10px">📊</div>
-      <div style="font-size:1.25rem;font-weight:900;margin-bottom:6px">הדירוג הסודי</div>
-      <div style="font-size:.82rem;color:var(--muted)">נחש את הדירוג הסודי של השחקן</div>
+      <div style="font-size:3rem;margin-bottom:10px">📊</div>
+      <div style="font-size:1.2rem;font-weight:900;margin-bottom:5px">הדירוג הסודי</div>
+      <div style="font-size:.8rem;color:var(--muted)">נחש את הדירוג הסודי של השחקן</div>
+      <div style="margin-top:10px"><span class="badge" style="background:var(--orange);color:#09091a">📈 דירוג</span></div>
     </div>
     <div class="game-card" onclick="App.selectGame('auction')">
-      <div style="font-size:3.2rem;margin-bottom:10px">🏆</div>
-      <div style="font-size:1.25rem;font-weight:900;margin-bottom:6px">המכירה הפומבית</div>
-      <div style="font-size:.82rem;color:var(--muted)">מכור מוצר מוזר בדרך הכי יצירתית</div>
+      <div style="font-size:3rem;margin-bottom:10px">🏆</div>
+      <div style="font-size:1.2rem;font-weight:900;margin-bottom:5px">המכירה הפומבית</div>
+      <div style="font-size:.8rem;color:var(--muted)">מכור מוצר מוזר בדרך הכי יצירתית</div>
+      <div style="margin-top:10px"><span class="badge badge-pr">🎤 מצגת</span></div>
     </div>
   </div>
 </div>
 </div>
 
-<!-- ══════════ WRITING – PLAYER ══════════ -->
+<!-- ══════════ WRITE – PLAYER ══════════ -->
 <div id="s-write-p" class="screen">
-<div style="flex:1;display:flex;flex-direction:column;max-width:500px;margin:0 auto;width:100%">
+<div style="flex:1;display:flex;flex-direction:column;max-width:480px;margin:0 auto;width:100%">
   <div class="hdr">
     <span class="badge badge-p" id="wp-badge">🤫 הווידוי</span>
     <div style="display:flex;align-items:center;gap:8px">
-      <span id="wp-av" style="font-size:1.4rem">😎</span>
-      <span id="wp-nm" style="font-weight:700;font-size:.9rem">שחקן</span>
+      <!-- small timer -->
+      <div class="timer-wrap timer-wrap-sm">
+        <svg class="timer-svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="33" class="timer-bg" stroke-width="6"/><circle cx="40" cy="40" r="33" class="timer-ring" id="timer-ring-p" stroke-dasharray="207.3" stroke-dashoffset="0" stroke-width="6"/></svg>
+        <div class="timer-num timer-num-sm" id="timer-num-p">60</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span id="wp-av" style="font-size:1.3rem">😎</span>
+        <span id="wp-nm" style="font-weight:700;font-size:.88rem">שחקן</span>
+      </div>
     </div>
   </div>
-  <div style="flex:1;padding:20px;display:flex;flex-direction:column">
-    <div class="q-box" style="margin-bottom:20px">
-      <div id="wp-cat" style="font-size:.8rem;color:var(--muted);margin-bottom:6px"></div>
-      <div id="wp-q" style="font-size:1.15rem;font-weight:700;line-height:1.5"></div>
+  <div style="flex:1;padding:18px;display:flex;flex-direction:column;overflow-y:auto">
+    <div class="q-box" style="margin-bottom:18px">
+      <div id="wp-cat" style="font-size:.78rem;color:var(--muted);margin-bottom:5px"></div>
+      <div id="wp-q" style="font-size:1.1rem;font-weight:700;line-height:1.55"></div>
     </div>
 
     <div id="write-input-area">
-      <textarea class="inp ta" id="p-answer" placeholder="כתוב את תשובתך כאן..." maxlength="120" oninput="App.updateCharCount()"></textarea>
-      <div style="display:flex;justify-content:flex-start;margin-top:6px">
-        <span id="char-count" style="color:var(--muted);font-size:.78rem">0/120</span>
+      <textarea class="inp ta" id="p-answer" placeholder="כתוב את תשובתך כאן... 💭" maxlength="140" oninput="App.updateCharCount()"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+        <span id="char-count" style="color:var(--muted);font-size:.75rem">0/140</span>
+        <span id="speed-hint" class="speed-badge" style="display:none">⚡ כל שנייה = נקודות!</span>
       </div>
       <button class="btn btn-p" style="margin-top:14px" id="sub-ans-btn" onclick="App.submitAnswer()">שלח תשובה ✅</button>
     </div>
 
-    <div id="write-done" style="display:none;flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 0">
-      <div style="font-size:3.5rem;margin-bottom:12px">✅</div>
-      <p style="font-size:1.2rem;font-weight:700;margin-bottom:8px">תשובה נשלחה!</p>
-      <p style="color:var(--muted)">ממתין לשחקנים אחרים...</p>
-      <div style="margin-top:20px"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    <div id="write-done" style="display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 0;flex:1">
+      <div style="font-size:3.5rem;margin-bottom:10px" class="a-bounce">✅</div>
+      <p style="font-size:1.15rem;font-weight:700;margin-bottom:6px">תשובה נשלחה!</p>
+      <div id="speed-bonus-show" style="margin-bottom:12px;display:none"></div>
+      <p style="color:var(--muted);font-size:.88rem">ממתין לשחקנים אחרים...</p>
+      <div style="margin-top:18px"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
     </div>
   </div>
 </div>
 </div>
 
-<!-- ══════════ WRITING – HOST ══════════ -->
+<!-- ══════════ WRITE – HOST ══════════ -->
 <div id="s-write-h" class="screen">
 <div class="host-col rel-z">
-  <span class="badge badge-p" id="wh-badge" style="margin-bottom:14px">🤫 הווידוי</span>
-  <div class="h-title" style="margin-bottom:8px">⌨️ זמן כתיבה!</div>
-  <div class="q-box" style="max-width:700px;width:100%;margin:20px 0">
-    <div id="wh-cat" style="font-size:.85rem;color:var(--muted);margin-bottom:8px"></div>
+  <div style="display:flex;align-items:center;gap:20px;margin-bottom:14px;flex-wrap:wrap;justify-content:center">
+    <span class="badge badge-p" id="wh-badge">🤫 הווידוי</span>
+    <!-- large timer -->
+    <div class="timer-wrap" id="timer-host-wrap">
+      <svg class="timer-svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" class="timer-bg"/><circle cx="50" cy="50" r="40" class="timer-ring" id="timer-ring-h" stroke-dasharray="251.3" stroke-dashoffset="0"/></svg>
+      <div class="timer-num" id="timer-num-h">60</div>
+    </div>
+  </div>
+
+  <div class="h-title" style="margin-bottom:10px" id="wh-title">⌨️ זמן כתיבה!</div>
+  <div class="q-box" style="max-width:680px;width:100%;margin:0 0 22px">
+    <div id="wh-cat" style="font-size:.82rem;color:var(--muted);margin-bottom:6px"></div>
     <div id="wh-q" class="h-q"></div>
   </div>
-  <p style="color:var(--muted);margin-bottom:14px">שחקנים שסיימו:</p>
-  <div class="players-wrap" id="write-sub-grid"></div>
-  <p style="margin-top:16px;color:var(--muted)">ממתין לעוד <span id="write-wait-count" style="color:var(--yellow);font-weight:700">?</span> שחקנים...</p>
+
+  <div class="players-wrap" id="write-sub-grid" style="margin-bottom:12px"></div>
+  <p style="color:var(--muted)">ממתין לעוד <span id="write-wait-count" style="color:var(--yellow);font-weight:700">?</span> שחקנים...</p>
 </div>
 </div>
 
 <!-- ══════════ RANKING – RANKER ══════════ -->
 <div id="s-rank-me" class="screen">
-<div style="flex:1;display:flex;flex-direction:column;max-width:500px;margin:0 auto;width:100%;padding:20px">
-  <div style="background:var(--yellow);border-radius:16px;padding:16px;margin-bottom:18px;text-align:center">
-    <div style="font-size:1.6rem;font-weight:900;color:#0a0a1a;margin-bottom:4px">👑 אתה המדרג!</div>
-    <div style="font-size:.85rem;color:rgba(0,0,0,.65)">לחץ על הפריטים לפי סדר ההעדפה שלך (1 = הכי גבוה)</div>
+<div style="flex:1;display:flex;flex-direction:column;max-width:480px;margin:0 auto;width:100%">
+  <div class="hdr">
+    <span class="badge badge-y">📊 אתה המדרג!</span>
+    <div class="timer-wrap timer-wrap-sm">
+      <svg class="timer-svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="33" class="timer-bg" stroke-width="6"/><circle cx="40" cy="40" r="33" class="timer-ring" id="timer-ring-r" stroke-dasharray="207.3" stroke-dashoffset="0" stroke-width="6"/></svg>
+      <div class="timer-num timer-num-sm" id="timer-num-r">60</div>
+    </div>
   </div>
-  <div class="q-box" style="margin-bottom:16px">
-    <div id="rank-q" style="font-size:1.1rem;font-weight:700;line-height:1.45"></div>
+  <div style="flex:1;padding:18px;display:flex;flex-direction:column;overflow-y:auto">
+    <div style="background:rgba(245,230,66,.1);border:1px solid rgba(245,230,66,.3);border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:.85rem;color:var(--yellow)">
+      👆 לחץ על הפריטים לפי סדר ההעדפה שלך (1 = הכי גבוה)
+    </div>
+    <div class="q-box" style="margin-bottom:16px">
+      <div id="rank-q" style="font-size:1.1rem;font-weight:700;line-height:1.45"></div>
+    </div>
+    <div id="rank-items" style="display:flex;flex-direction:column;gap:10px"></div>
+    <div id="rank-preview" style="display:none;background:var(--card2);border-radius:12px;padding:12px;margin-top:14px;border:1px solid var(--border)">
+      <div style="font-size:.8rem;color:var(--muted);margin-bottom:6px">הדירוג שלך עד כה:</div>
+      <div id="rank-preview-list"></div>
+    </div>
+    <button class="btn btn-y" style="margin-top:16px" id="sub-rank-btn" onclick="App.submitRanking()" disabled>שלח דירוג ✅</button>
   </div>
-  <div id="rank-items" style="display:flex;flex-direction:column;gap:10px"></div>
-  <div id="rank-preview" style="display:none;background:var(--card2);border-radius:12px;padding:12px;margin-top:14px">
-    <div style="font-size:.82rem;color:var(--muted);margin-bottom:6px">הדירוג שלך:</div>
-    <div id="rank-preview-list"></div>
-  </div>
-  <button class="btn btn-y" style="margin-top:16px" id="sub-rank-btn" onclick="App.submitRanking()" disabled>שלח דירוג ✅</button>
 </div>
 </div>
 
 <!-- ══════════ RANKING – GUESSER ══════════ -->
 <div id="s-rank-guess" class="screen">
-<div style="flex:1;display:flex;flex-direction:column;max-width:500px;margin:0 auto;width:100%;padding:20px">
-  <div class="card card-cyan" style="margin-bottom:18px;text-align:center">
-    <div style="font-size:1.4rem;margin-bottom:6px">🔮 נחש את הדירוג!</div>
-    <div id="ranker-lbl" style="font-size:.85rem;color:var(--muted)">ממתין...</div>
-  </div>
-  <div class="q-box" style="margin-bottom:16px">
-    <div id="guess-q" style="font-size:1.1rem;font-weight:700;line-height:1.45"></div>
-  </div>
-  <div id="guess-waiting" style="text-align:center;padding:30px 0">
-    <div style="font-size:3rem;margin-bottom:10px">⏳</div>
-    <p style="font-weight:700">ממתין שהמדרג יסיים...</p>
-    <div style="margin-top:16px"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-  </div>
-  <div id="guess-active" style="display:none">
-    <p style="color:var(--muted);font-size:.85rem;margin-bottom:10px">לחץ לפי הסדר שחושב (1 = הכי גבוה):</p>
-    <div id="guess-items" style="display:flex;flex-direction:column;gap:10px"></div>
-    <div id="guess-preview" style="display:none;background:var(--card2);border-radius:12px;padding:12px;margin-top:14px">
-      <div style="font-size:.82rem;color:var(--muted);margin-bottom:6px">הניחוש שלך:</div>
-      <div id="guess-preview-list"></div>
-    </div>
-    <button class="btn btn-c" style="margin-top:16px" id="sub-guess-btn" onclick="App.submitGuess()" disabled>שלח ניחוש ✅</button>
-  </div>
-  <div id="guess-done" style="display:none;text-align:center;padding:30px 0">
-    <div style="font-size:3.5rem;margin-bottom:12px">✅</div>
-    <p style="font-size:1.2rem;font-weight:700;margin-bottom:8px">ניחוש נשלח!</p>
-    <div><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-  </div>
-</div>
-</div>
-
-<!-- ══════════ VOTING – PLAYER ══════════ -->
-<div id="s-vote-p" class="screen">
-<div style="flex:1;display:flex;flex-direction:column;max-width:500px;margin:0 auto;width:100%">
+<div style="flex:1;display:flex;flex-direction:column;max-width:480px;margin:0 auto;width:100%">
   <div class="hdr">
-    <span class="badge badge-c" id="vp-badge">🗳️ הצבעה</span>
-    <div style="display:flex;align-items:center;gap:8px">
-      <span id="vp-av" style="font-size:1.4rem">😎</span>
-      <span id="vp-nm" style="font-weight:700;font-size:.9rem">שחקן</span>
+    <span class="badge badge-c">🔮 נחש את הדירוג</span>
+    <div class="timer-wrap timer-wrap-sm" id="guess-timer-wrap" style="display:none">
+      <svg class="timer-svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="33" class="timer-bg" stroke-width="6"/><circle cx="40" cy="40" r="33" class="timer-ring" id="timer-ring-g" stroke-dasharray="207.3" stroke-dashoffset="0" stroke-width="6"/></svg>
+      <div class="timer-num timer-num-sm" id="timer-num-g">45</div>
     </div>
   </div>
-  <div style="flex:1;padding:20px;display:flex;flex-direction:column">
-    <div class="q-box" style="margin-bottom:14px">
-      <div id="vp-cat" style="font-size:.8rem;color:var(--muted);margin-bottom:6px"></div>
-      <div id="vp-q" style="font-size:1.05rem;font-weight:700"></div>
+  <div style="flex:1;padding:18px;display:flex;flex-direction:column;overflow-y:auto">
+    <div class="card card-cyan" style="margin-bottom:16px;text-align:center">
+      <div id="ranker-lbl" style="font-size:.9rem;color:var(--muted)">ממתין...</div>
     </div>
-    <p id="vote-instr" style="color:var(--muted);font-size:.88rem;margin-bottom:14px">👆 הצבע על האפשרות הכי טובה!</p>
-    <div id="vote-answers" style="display:flex;flex-direction:column;gap:12px"></div>
-    <div id="vote-done" style="display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 0">
-      <div style="font-size:3.5rem;margin-bottom:12px">✅</div>
-      <p style="font-size:1.2rem;font-weight:700;margin-bottom:8px">הצבעה נשלחה!</p>
+    <div class="q-box" style="margin-bottom:16px">
+      <div id="guess-q" style="font-size:1.1rem;font-weight:700;line-height:1.45"></div>
+    </div>
+    <div id="guess-waiting" style="text-align:center;padding:28px 0">
+      <div style="font-size:3rem;margin-bottom:10px">⏳</div>
+      <p style="font-weight:700">ממתין שהמדרג יסיים...</p>
+      <div style="margin-top:14px"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    </div>
+    <div id="guess-active" style="display:none">
+      <p style="color:var(--muted);font-size:.84rem;margin-bottom:10px">לחץ לפי הסדר שחושב (1 = הכי גבוה):</p>
+      <div id="guess-items" style="display:flex;flex-direction:column;gap:10px"></div>
+      <div id="guess-preview" style="display:none;background:var(--card2);border-radius:12px;padding:12px;margin-top:14px;border:1px solid var(--border)">
+        <div style="font-size:.8rem;color:var(--muted);margin-bottom:6px">הניחוש שלך:</div>
+        <div id="guess-preview-list"></div>
+      </div>
+      <button class="btn btn-c" style="margin-top:16px" id="sub-guess-btn" onclick="App.submitGuess()" disabled>שלח ניחוש ✅</button>
+    </div>
+    <div id="guess-done" style="display:none;text-align:center;padding:28px 0">
+      <div style="font-size:3.5rem;margin-bottom:10px" class="a-bounce">✅</div>
+      <p style="font-size:1.15rem;font-weight:700;margin-bottom:6px">ניחוש נשלח!</p>
       <div><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
     </div>
   </div>
 </div>
 </div>
 
-<!-- ══════════ VOTING – HOST ══════════ -->
+<!-- ══════════ VOTE – PLAYER ══════════ -->
+<div id="s-vote-p" class="screen">
+<div style="flex:1;display:flex;flex-direction:column;max-width:480px;margin:0 auto;width:100%">
+  <div class="hdr">
+    <span class="badge badge-c" id="vp-badge">🗳️ הצבעה</span>
+    <div class="timer-wrap timer-wrap-sm">
+      <svg class="timer-svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="33" class="timer-bg" stroke-width="6"/><circle cx="40" cy="40" r="33" class="timer-ring" id="timer-ring-v" stroke-dasharray="207.3" stroke-dashoffset="0" stroke-width="6"/></svg>
+      <div class="timer-num timer-num-sm" id="timer-num-v">45</div>
+    </div>
+  </div>
+  <div style="flex:1;padding:18px;display:flex;flex-direction:column;overflow-y:auto">
+    <div class="q-box" style="margin-bottom:14px">
+      <div id="vp-cat" style="font-size:.78rem;color:var(--muted);margin-bottom:5px"></div>
+      <div id="vp-q" style="font-size:1.05rem;font-weight:700;line-height:1.5"></div>
+    </div>
+    <p id="vote-instr" style="color:var(--muted);font-size:.85rem;margin-bottom:14px">👆 הצבע על האפשרות הכי טובה!</p>
+    <div id="vote-answers" style="display:flex;flex-direction:column;gap:11px"></div>
+    <div id="vote-done" style="display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 0;flex:1">
+      <div style="font-size:3.5rem;margin-bottom:10px" class="a-bounce">✅</div>
+      <p style="font-size:1.15rem;font-weight:700;margin-bottom:6px">הצבעה נשלחה!</p>
+      <div><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ VOTE – HOST ══════════ -->
 <div id="s-vote-h" class="screen">
 <div class="host-col rel-z">
-  <span class="badge badge-c" style="margin-bottom:14px">🗳️ הצבעה</span>
-  <div class="h-title" style="margin-bottom:8px">הצביעו!</div>
-  <div class="q-box" style="max-width:700px;width:100%;margin:18px 0">
-    <div id="vh-cat" style="font-size:.88rem;color:var(--muted);margin-bottom:8px"></div>
+  <div style="display:flex;align-items:center;gap:20px;margin-bottom:14px;flex-wrap:wrap;justify-content:center">
+    <span class="badge badge-c" id="vh-badge">🗳️ הצבעה</span>
+    <div class="timer-wrap">
+      <svg class="timer-svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" class="timer-bg"/><circle cx="50" cy="50" r="40" class="timer-ring" id="timer-ring-vh" stroke-dasharray="251.3" stroke-dashoffset="0"/></svg>
+      <div class="timer-num" id="timer-num-vh">45</div>
+    </div>
+  </div>
+
+  <div class="h-title" style="margin-bottom:10px">הצביעו עכשיו! 🗳️</div>
+  <div class="q-box" style="max-width:680px;width:100%;margin:0 0 22px">
+    <div id="vh-cat" style="font-size:.85rem;color:var(--muted);margin-bottom:6px"></div>
     <div id="vh-q" class="h-q"></div>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:100%;max-width:700px" id="vh-answers"></div>
-  <p style="margin-top:20px;color:var(--muted)">
-    הצביעו: <span id="voted-n" style="color:var(--cyan);font-weight:700">0</span> / <span id="total-voters">0</span>
-  </p>
+
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:100%;max-width:680px;margin-bottom:16px" id="vh-answers"></div>
+  <p style="color:var(--muted)">הצביעו: <span id="voted-n" style="color:var(--cyan);font-weight:700">0</span> / <span id="total-voters">0</span></p>
 </div>
 </div>
 
 <!-- ══════════ RESULTS ══════════ -->
 <div id="s-results" class="screen">
-<div class="host-col rel-z" style="padding-bottom:48px">
+<div class="host-col rel-z" style="padding-bottom:60px">
   <div id="res-trophy" style="font-size:4rem;margin-bottom:12px">🎊</div>
   <div class="h-title" id="res-title" style="margin-bottom:6px">תוצאות!</div>
-  <p id="res-sub" style="color:var(--muted);margin-bottom:30px"></p>
+  <p id="res-sub" style="color:var(--muted);margin-bottom:28px"></p>
 
-  <div id="res-reveals" style="width:100%;max-width:700px;margin-bottom:28px"></div>
+  <div id="res-reveals" style="width:100%;max-width:700px;margin-bottom:26px"></div>
 
   <div class="card card-glow" style="width:100%;max-width:700px;margin-bottom:24px">
-    <div style="font-size:1.15rem;font-weight:900;margin-bottom:16px">📊 טבלת ניקוד</div>
+    <div style="font-size:1.1rem;font-weight:900;margin-bottom:16px">📊 טבלת ניקוד</div>
     <div id="leaderboard"></div>
   </div>
 
-  <div id="host-next" style="display:none;width:100%;max-width:380px">
-    <button class="btn btn-y" style="font-size:1.2rem;padding:18px" onclick="App.nextRound()">משחק הבא ➡️</button>
+  <div id="host-next-btns" style="display:none;width:100%;max-width:420px;display:none">
+    <div style="display:flex;gap:12px">
+      <button class="btn btn-y" onclick="App.nextRound()" style="flex:1">🎮 משחק הבא</button>
+      <button class="btn btn-outline" onclick="App.endGame()" style="flex:1">🏆 סיום משחק</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════ AWARDS ══════════ -->
+<div id="s-awards" class="screen">
+<div class="host-col rel-z" style="padding-bottom:60px">
+  <div style="font-size:4.5rem;margin-bottom:14px" class="a-float">🏆</div>
+  <div class="h-title" style="margin-bottom:8px;color:var(--yellow)">טקס הפרסים!</div>
+  <p style="color:var(--muted);margin-bottom:36px">המנצחים הגדולים של הערב</p>
+
+  <!-- Winner -->
+  <div id="awards-winner" style="width:100%;max-width:680px;margin-bottom:32px"></div>
+
+  <!-- Titles -->
+  <div style="width:100%;max-width:680px;margin-bottom:32px">
+    <div style="font-size:1.15rem;font-weight:900;margin-bottom:16px">🎖️ תארים מיוחדים</div>
+    <div id="awards-titles"></div>
+  </div>
+
+  <!-- Final Leaderboard -->
+  <div class="card card-glow" style="width:100%;max-width:680px;margin-bottom:28px">
+    <div style="font-size:1.1rem;font-weight:900;margin-bottom:14px">📊 דירוג סופי</div>
+    <div id="final-leaderboard"></div>
+  </div>
+
+  <div id="awards-host-btns" style="display:none;width:100%;max-width:380px">
+    <button class="btn btn-y" onclick="App.restartFromScratch()" style="font-size:1.15rem;padding:17px">🔄 משחק חדש לחלוטין</button>
   </div>
 </div>
 </div>
@@ -413,19 +549,23 @@ body{font-family:'Rubik',sans-serif;background:var(--bg);color:var(--text);direc
 <!-- ══════════ ERROR ══════════ -->
 <div id="s-error" class="screen">
 <div class="center-col rel-z" style="text-align:center">
-  <div style="font-size:4rem;margin-bottom:16px">😵</div>
+  <div style="font-size:4rem;margin-bottom:14px">😵</div>
   <h2 style="font-size:2rem;font-weight:900;margin-bottom:8px">אופס!</h2>
-  <p id="err-msg" style="color:var(--muted);margin-bottom:24px">משהו השתבש</p>
+  <p id="err-msg" style="color:var(--muted);margin-bottom:22px">משהו השתבש</p>
   <button class="btn btn-outline" style="max-width:280px" onclick="location.reload()">🏠 חזור לדף הבית</button>
 </div>
 </div>
 
-<!-- ══════════ FIREBASE + GAME LOGIC ══════════ -->
+<!-- ══════════════════════════════════════════════ -->
+<!--                   GAME ENGINE                  -->
+<!-- ══════════════════════════════════════════════ -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getDatabase, ref, set, update, onValue, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-/* ─── FIREBASE INIT ─── */
+/* ═══════════════════════════════
+   FIREBASE INIT
+═══════════════════════════════ */
 const app = initializeApp({
   apiKey:"AIzaSyDuGjz35nOoNg91n5qh1UOjQbp0UhPJKW4",
   authDomain:"game-dfa6c.firebaseapp.com",
@@ -437,721 +577,1241 @@ const app = initializeApp({
 });
 const db = getDatabase(app);
 
-/* ─── CLIENT STATE ─── */
-let myId = localStorage.getItem('pId') || newId();
-localStorage.setItem('pId', myId);
-let myName='', myEmoji='😎', isHost=false, roomCode='', roomUnsub=null;
-let rankOrder=[], guessOrder=[], shuffledGuess=[];
-let roomSnap = null; // latest full snapshot
-
-/* ─── GAME DATA ─── */
-const EMOJIS=['😎','🤩','🥳','😂','🤯','🦄','🐼','🦊','🐸','🎭','🚀','⚡','🔥','🌈','💎','🧠','👑','🎯','🍕','🎮'];
-
+/* ═══════════════════════════════
+   GAME CONTENT — 16 PROMPTS EACH
+═══════════════════════════════ */
 const GAMES = {
-  confession:{
-    name:'הווידוי', emoji:'🤫',
-    questions:[
-      {text:'פעם אחת גנבתי...', cat:'ווידוי אמיץ'},
-      {text:'הדבר הכי מביך שעשיתי בגלל אהבה:', cat:'רגעי חולשה'},
-      {text:'יש לי הרגל סודי שאני עושה רק כשאני לבד:', cat:'סודות כמוסים'},
-      {text:'אף פעם לא גמרתי לצפות/לקרוא את:', cat:'ווידוי תרבותי'},
-      {text:'פעם אמרתי שאני חולה כדי להימנע מ...', cat:'בריחה אמיצה'},
-      {text:'הדבר הכי ילדותי שאני עדיין עושה:', cat:'נשמה של ילד'},
-      {text:'הדבר הכי מוזר שחיפשתי בגוגל:', cat:'גוגל יודע הכל'},
-      {text:'פעם קיבלתי קרדיט על משהו שבכלל לא עשיתי:', cat:'גניבת קרדיט'},
-      {text:'הדבר הראשון שאני עושה כשנכנס לבית של מישהו אחר:', cat:'סקרנות בריאה'},
-      {text:'יש לי אובססיה מוזרה ל...', cat:'הווידוי הסודי'},
-      {text:'פעם שיקרתי ועכשיו אני לא יכול להפסיק:', cat:'שקר לבן שגדל'},
-      {text:'הדבר שאני הכי מפחד שמישהו יגלה עלי:', cat:'הסוד הכמוס'},
-    ]
+
+confession:{
+  name:'הווידוי', emoji:'🤫',
+  questions:[
+    {text:'פעם גנבתי משהו ועדיין לא הצטערתי — ולמה:', cat:'ווידוי אמיץ'},
+    {text:'הדבר הכי מביך שעשיתי בגלל אהבה:', cat:'רגעי חולשה'},
+    {text:'יש לי הרגל מוזר שאני עושה רק כשאני לבד:', cat:'סוד כמוס'},
+    {text:'אף פעם לא גמרתי את הסדרה/ספר הכי מפורסם — ומעמיד פנים שכן:', cat:'ווידוי תרבותי'},
+    {text:'פעם אמרתי שאני חולה כדי לצאת מ...', cat:'בריחה אמיצה'},
+    {text:'הדבר הכי ילדותי שאני עדיין עושה בגיל הזה:', cat:'נשמה של ילד'},
+    {text:'הדבר הכי מוזר שחיפשתי בגוגל ב-3 לפנות בוקר:', cat:'גוגל יודע הכל'},
+    {text:'פעם קיבלתי קרדיט על משהו שלא עשיתי — ושתקתי:', cat:'גניבת קרדיט'},
+    {text:'הסיבה האמיתית שביטלתי תוכניות ברגע האחרון:', cat:'האמת על הביטול'},
+    {text:'יש לי אובססיה מוזרה ל...', cat:'הווידוי הגדול'},
+    {text:'הדבר שהכי פחדתי שיגלו עלי בבית הספר:', cat:'סוד מהעבר'},
+    {text:'פעם שיקרתי שיקר קטן שגדל להיות ענק:', cat:'שקר שגדל'},
+    {text:'מה אתה עושה כשאתה לבד ברכב ואתה חושב שאף אחד לא רואה:', cat:'רגע פרטי'},
+    {text:'הדבר שאתה מתגאה בו בפנים אבל לא מודה בקול:', cat:'גאווה שקטה'},
+    {text:'פעם עמדתי לפני החלטה גדולה ובחרתי בשל... ממש לא ברור:', cat:'החלטה מוזרה'},
+    {text:'הסוד הכי קטן שלי שאף אחד לא יודע — עד היום:', cat:'הווידוי הסופי'},
+  ]
+},
+
+liar:{
+  name:'שקרן מקצועי', emoji:'🤥',
+  questions:[
+    {text:'תמנון יכול לפתוח צנצנת ___ בפחות מ-30 שניות',     real:'זיתים',          cat:'חיות מדהימות'},
+    {text:'אדם ממוצע מבלה ___ מחייו בהמתנה בתור',             real:'5 שנים',         cat:'זמן מבוזבז'},
+    {text:'כלבים מסוגלים לזהות ריח ___ מרחק של קילומטר',      real:'סרטן',           cat:'גאוני כלבים'},
+    {text:'ג\'ירפות ישנות בממוצע רק ___ בלילה',               real:'30 דקות',        cat:'שינה מוזרה'},
+    {text:'בנאנות מכילות כמות קטנה של ___ רדיואקטיבי',        real:'אשלגן-40',       cat:'אוכל מפתיע'},
+    {text:'ב-1386 שיפטה מדינה גרמנית ___ למשפט פלילי',        real:'חזיר',           cat:'היסטוריה מוזרה'},
+    {text:'מכחול של שיניים אמורים להחליף כל ___ חודשים',       real:'3',              cat:'טיפוח'},
+    {text:'יש מדינה שמציגה מכרז ממשלתי לתפקיד ___',           real:'מנהל השאלות',    cat:'ממשלות מוזרות'},
+    {text:'שוקולד שימש כ___ לפני שהפך למאכל',                  real:'מטבע',           cat:'אוכל והיסטוריה'},
+    {text:'פינגווין מקדיש ___ חצץ לצורת הצעת נישואין',         real:'אבן מיוחדת',    cat:'אהבת פינגווינים'},
+    {text:'אוקיינוס האטלנטי מתרחב בכ-___ ס"מ בשנה',           real:'2.5',            cat:'גיאוגרפיה'},
+    {text:'בשיא הצמיחה, במבוק יכול לגדול ___ ס"מ ביום',        real:'91',             cat:'צמחים מוזרים'},
+    {text:'לצבא שוויץ יש ___ אחד לכל אזרח',                   real:'סכין צבאי',     cat:'שוויץ'},
+    {text:'קרנף לבן קרוב יותר גנטית ל___ מלסוס',              real:'סוס',            cat:'בעלי חיים'},
+    {text:'מחשב ה-IBM הראשון שימש בעיקר ל___',                 real:'ניתוח מזג אוויר',cat:'היסטוריית מחשבים'},
+    {text:'אדם ממוצע אוכל ___ עכבישים בשנה בלי לדעת',         real:'8',              cat:'עובדה מחרידה'},
+  ]
+},
+
+ranking:{
+  name:'הדירוג הסודי', emoji:'📊',
+  questions:[
+    {text:'דרג: דברים שהכי קשה לך לסרב להם',    items:['🍕 פיצה','🛏️ מיטה חמה','🍫 שוקולד','📱 סושיאל'],     cat:'הפיתויים שלך'},
+    {text:'דרג: הסיבות הכי טובות לאחר לעבודה',  items:['🚗 פקק','⏰ שכחתי','☕ תור לקפה','🛁 אמבטיה ארוכה'], cat:'אמנות האיחור'},
+    {text:'דרג: מה עושים כשמשעמם לך',           items:['📱 סושיאל','🍔 אכילה','📺 נטפליקס','🧹 ניקיון פתאומי'],cat:'שעמום יצרני'},
+    {text:'דרג: סופרפאוורים שהכי תרצה',         items:['✈️ טיסה','♾️ אלמוות','🔮 קריאת מחשבות','⚡ מהירות'],   cat:'כוחות על'},
+    {text:'דרג: מאכלים שתאכל כל יום',           items:['🍝 פסטה','🌯 שווארמה','🍣 סושי','🍦 גלידה'],           cat:'אוכל אמיתי'},
+    {text:'דרג: דברים שאתה שונא אבל חייב לעשות',items:['🦷 דנטיסט','💊 בירוקרטיה','👕 כביסה','📋 מיסים'],     cat:'חובות בלתי נמנעות'},
+    {text:'דרג: חיות שהכי מייצגות אותך',        items:['🦊 שועל חכם','🐻 דוב נוח','🦁 אריה שליט','🐧 פינגווין'],cat:'החיה שבתוכך'},
+    {text:'דרג: ממה הכי קשה להתנתק',            items:['☕ קפה','📱 פלאפון','👫 חברה','😴 שינה'],               cat:'התמכרויות'},
+    {text:'דרג: דברים שהכי חשובים לך בחיים',   items:['❤️ אהבה','💰 כסף','🏥 בריאות','👨‍👩‍👧 משפחה'],         cat:'ערכי חיים'},
+    {text:'דרג: מה אתה עושה ראשון כשנכנס הביתה',items:['🛋️ ספה','🚿 מקלחת','🍽️ אוכל','📱 פלאפון'],            cat:'טקסי בית'},
+    {text:'דרג: פוביות שהכי מובנות לך',         items:['🕷️ עכבישים','✈️ טיסות','👻 חשכה','🦷 דנטיסט'],        cat:'פחדים אוניברסלים'},
+    {text:'דרג: אנשים שהכי תרצה ישמעו לך',     items:['👨‍👩‍👧 הורים','👑 בוס','🧑‍🤝‍🧑 חברים','💑 זוגיות'],         cat:'ריאליטי חברתי'},
+    {text:'דרג: המצאות הכי חשובות בהיסטוריה',  items:['🔥 אש','📱 אינטרנט','🚗 מכונית','💉 חיסונים'],         cat:'היסטוריית המין האנושי'},
+    {text:'דרג: דברים שהכי מרגיזים אותך בנסיעה',items:['🚗 פקק','🎵 מוזיקה חזקה','😤 נהג איטי','📍 ללא GPS'],  cat:'ייסורי כביש'},
+    {text:'דרג: תירוצים הכי נשמעים',            items:['🤒 חולה','😴 עייף','🚗 פקק','🤷 שכחתי'],              cat:'אמנות התירוץ'},
+    {text:'דרג: דברים שהכי שמחים לאכול בחצות', items:['🍕 שאריות','🥜 בוטנים','🍦 גלידה','🥣 דגני בוקר'],    cat:'אכילת לילה'},
+  ]
+},
+
+auction:{
+  name:'המכירה הפומבית', emoji:'🏆',
+  questions:[
+    {text:'מוצר: 🐧 שמפו לפינגווינים\nבעיה: איך לשלם פחות ארנונה?',           cat:'שיווק יצירתי'},
+    {text:'מוצר: 🌙 מכונת חלומות ידנית\nבעיה: איך להתמודד עם הבוס?',           cat:'פתרונות יצירתיים'},
+    {text:'מוצר: 🧦 גרביים שמדברות\nבעיה: איך למצוא חנייה בתל אביב?',          cat:'שיווק עירוני'},
+    {text:'מוצר: 💈 ג\'ל שיער מגנטי\nבעיה: איך לשכנע ילדים לאכול ירקות?',      cat:'אתגרי הורות'},
+    {text:'מוצר: 🪞 מראה שמחמיאה תמיד\nבעיה: איך לא לישון בפגישה?',            cat:'תפוקה משרדית'},
+    {text:'מוצר: 🧤 כפפות בנאנה\nבעיה: איך לפתור פקקי תנועה?',                 cat:'תחבורה עתידנית'},
+    {text:'מוצר: 📸 מצלמה שמצלמת עבר\nבעיה: איך לשכנע חברים לנקות?',          cat:'דיפלומטיה ביתית'},
+    {text:'מוצר: ✨ ספריי אנרגיה לעצלנים\nבעיה: איך לקבל העלאת שכר?',          cat:'קריירה ועסקים'},
+    {text:'מוצר: 🎧 אוזניות לשפת חתולים\nבעיה: איך לשרוד בר מצווה?',           cat:'שרידות חברתית'},
+    {text:'מוצר: 👟 נעלי ריצה חכמות\nבעיה: איך לא לשכוח ימי הולדת?',           cat:'שיפור עצמי'},
+    {text:'מוצר: 🔑 מפתח שפותח רגשות\nבעיה: איך לסיים שיחה משעממת?',           cat:'תקשורת מתקדמת'},
+    {text:'מוצר: 🚀 שולחן עם מנוע סילון\nבעיה: איך לגרום לשכן להיות שקט?',    cat:'יחסי שכנות'},
+    {text:'מוצר: 🦄 חד-קרן מנוסה\nבעיה: איך לגרום לפגישות זום להיות קצרות?',  cat:'יצרנות'},
+    {text:'מוצר: 🧠 שתל זיכרון סיני\nבעיה: איך להצדיק קניות מיותרות?',        cat:'רציונליזציה'},
+    {text:'מוצר: 🌡️ מד-כובש-עולם ידני\nבעיה: איך לעשות חברים חדשים?',         cat:'חיים חברתיים'},
+    {text:'מוצר: 🎩 כובע מחשבות\nבעיה: איך לא לשרוף אוכל?',                    cat:'טיפוח קולינרי'},
+  ]
+}
+
+}; // end GAMES
+
+/* ═══════════════════════════════
+   SOUND ENGINE (Web Audio API)
+═══════════════════════════════ */
+const SFX = {
+  _ctx: null,
+  _muted: false,
+
+  toggle() {
+    this._muted = !this._muted;
+    document.getElementById('mute-fab').textContent = this._muted ? '🔇' : '🔊';
   },
-  liar:{
-    name:'שקרן מקצועי', emoji:'🤥',
-    questions:[
-      {text:'תמנון יכול לפתוח צנצנת ___ בפחות מ-30 שניות', real:'זיתים', cat:'חיות מדהימות'},
-      {text:'בממוצע, אדם מבלה ___ מחייו בצחצוח שיניים', real:'38 יום', cat:'זמן מבוזבז'},
-      {text:'כלבים יכולים לזהות ריח ___ דרך מטר בטון', real:'סרטן', cat:'גאוני כלבים'},
-      {text:'ממשלת בריטניה הוציאה תקציב רשמי על ___', real:'מחקר שפת חיות', cat:'ממשלות משוגעות'},
-      {text:'ג\'ירפות ___ בלילה בלבד', real:'מנמנמות 30 דקות', cat:'חיות ושינה'},
-      {text:'בנאנות הן טכנית ___ ולא פרי', real:'עשב', cat:'אוכל שקרן'},
-      {text:'יש מדינה שהכריזה מלחמה על ___', real:'עצרת דרורים', cat:'היסטוריה מוזרה'},
-      {text:'ב-1897 הוגשה בקשת פטנט על ___ לממשלת ארה"ב', real:'גלגל מרובע', cat:'המצאות מצחיקות'},
-      {text:'כרישים הם מהיחידים שיכולים ___', real:'לפהק', cat:'עובדות כרישים'},
-      {text:'פינגווינים ___ כדי להביע אהבה', real:'מציגים חצץ', cat:'אהבת פינגווינים'},
-      {text:'שוקולד היה משמש בעבר כ___', real:'מטבע', cat:'אוכל ומסחר'},
-      {text:'בשנייה אחת, ברק יכול ___', real:'להדליק 100 נורות', cat:'פיזיקה מוזרה'},
-    ]
+
+  _ctx_get() {
+    if (!this._ctx) {
+      try { this._ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ return null; }
+    }
+    if (this._ctx.state === 'suspended') this._ctx.resume().catch(()=>{});
+    return this._ctx;
   },
-  ranking:{
-    name:'הדירוג הסודי', emoji:'📊',
-    questions:[
-      {text:'דרג: דברים שהכי קשה לך לעמוד בפניהם',   items:['🍕 פיצה','🍫 שוקולד','😴 שינה','🛍️ קניות'], cat:'הפיתויים שלך'},
-      {text:'דרג: הסיבות הכי טובות לאחר לעבודה',      items:['🚗 פקק','⏰ שכחתי','☕ קפה','🛏️ המיטה הנוחה'], cat:'אמנות האיחור'},
-      {text:'דרג: מה אתה עושה כשמשעמם לך',           items:['📱 סושיאל','🍔 אכילה','📞 שיחות','🧹 ניקיון פתאומי'], cat:'שעמום מועיל'},
-      {text:'דרג: סופרפאוורים שהכי תרצה',             items:['✈️ טיסה','♾️ אלמוות','🔮 קריאת מחשבות','⚡ מהירות אור'], cat:'חלומות על כוחות'},
-      {text:'דרג: מאכלים שתאכל כל יום',               items:['🍝 פסטה','🍣 סושי','🌯 שווארמה','🍦 גלידה'], cat:'אוכל של אמת'},
-      {text:'דרג: דברים שאתה שונא לעשות אבל חייב',   items:['👕 כביסה','📋 מיסים','💻 פגישות זום','🦷 דנטיסט'], cat:'החובות הבלתי נמנעות'},
-      {text:'דרג: חיות שמייצגות אותך',                items:['🐶 כלב נאמן','🦁 אריה שליט','🦊 שועל חכם','🐼 פנדה נוחה'], cat:'החיה שבתוכך'},
-      {text:'דרג: ממה אתה הכי מפחד',                  items:['🕷️ עכבישים','✈️ טיסות','👻 רוחות','🦷 דנטיסט'], cat:'פחדים כנים'},
-      {text:'דרג: תחביבים שהכי תרצה לנסות',           items:['🎸 גיטרה','🧗 טיפוס','🎨 ציור','🤿 צלילה'], cat:'חלומות של תחביב'},
-      {text:'דרג: הדברים הכי חשובים בחיים',           items:['❤️ אהבה','💰 כסף','🏥 בריאות','👨‍👩‍👧 משפחה'], cat:'ערכי חיים'},
-    ]
+
+  _note(freq, vol=0.28, dur=0.22, type='sine', delay=0) {
+    if (this._muted) return;
+    const ctx = this._ctx_get(); if (!ctx) return;
+    try {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.type = type; o.frequency.value = freq;
+      const t = ctx.currentTime + delay;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.start(t); o.stop(t + dur + 0.05);
+    } catch(e) {}
   },
-  auction:{
-    name:'המכירה הפומבית', emoji:'🏆',
-    questions:[
-      {text:'מוצר: 🐧 שמפו לפינגווינים\nבעיה: איך לשלם פחות ארנונה?',          cat:'שיווק יצירתי'},
-      {text:'מוצר: 🌙 מכונת חלומות ידנית\nבעיה: איך להתמודד עם הבוס?',          cat:'פיצוח בעיות'},
-      {text:'מוצר: 🧦 גרביים שמדברות\nבעיה: איך למצוא חנייה בתל אביב?',         cat:'שיווק יצירתי'},
-      {text:'מוצר: 💈 ג\'ל שיער מגנטי\nבעיה: איך לשכנע ילדים לאכול ירקות?',     cat:'אתגרי הורות'},
-      {text:'מוצר: 🪞 מראה שמחמיאה תמיד\nבעיה: איך לישון טוב יותר?',           cat:'בריאות ורווחה'},
-      {text:'מוצר: 🧤 כפפות בנאנה\nבעיה: איך לפתור פקקי תנועה?',               cat:'תחבורה ועתיד'},
-      {text:'מוצר: 📸 מצלמה שמצלמת עבר\nבעיה: איך לשכנע חברים לנקות?',         cat:'דיפלומטיה ביתית'},
-      {text:'מוצר: ✨ ספריי אנרגיה לעצלנים\nבעיה: איך לקבל העלאת שכר?',         cat:'קריירה ועסקים'},
-      {text:'מוצר: 🎧 אוזניות לשפת חתולים\nבעיה: איך לשרוד בר מצווה?',          cat:'שרידות חברתית'},
-      {text:'מוצר: 👟 נעלי ריצה חכמות\nבעיה: איך לא לשכוח ימי הולדת?',          cat:'שיפור עצמי'},
-      {text:'מוצר: 🔑 מפתח שפותח רגשות\nבעיה: איך לסיים שיחה משעממת?',          cat:'תקשורת מתקדמת'},
-      {text:'מוצר: 🚀 שולחן עם מנוע סילון\nבעיה: איך לגרום לשכן להיות שקט?',   cat:'יחסי שכנות'},
-    ]
+
+  _sweep(f1, f2, vol, dur, type='sawtooth', delay=0) {
+    if (this._muted) return;
+    const ctx = this._ctx_get(); if (!ctx) return;
+    try {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.type = type;
+      const t = ctx.currentTime + delay;
+      o.frequency.setValueAtTime(f1, t);
+      o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur + 0.05);
+      o.start(t); o.stop(t + dur + 0.1);
+    } catch(e) {}
+  },
+
+  tick() {
+    this._note(1400, 0.14, 0.07, 'square');
+  },
+
+  join() {
+    [523, 659, 784].forEach((f, i) => this._note(f, 0.22, 0.18, 'sine', i * 0.11));
+  },
+
+  reveal() {
+    this._sweep(200, 900, 0.18, 0.28, 'sawtooth');
+    this._note(880, 0.16, 0.2, 'sine', 0.25);
+  },
+
+  win() {
+    [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) =>
+      this._note(f, 0.26, 0.22, 'sine', i * 0.13));
+  },
+
+  submit() {
+    this._note(880, 0.18, 0.12, 'sine');
+    this._note(1108, 0.14, 0.12, 'sine', 0.1);
+  },
+
+  correct() {
+    [523, 784, 1047].forEach((f, i) => this._note(f, 0.24, 0.2, 'sine', i * 0.09));
+  },
+
+  wrong() {
+    [340, 290, 240].forEach((f, i) => this._note(f, 0.18, 0.22, 'sawtooth', i * 0.1));
+  },
+
+  countdown() {
+    this._note(1200, 0.12, 0.08, 'square');
   }
 };
+window.SFX = SFX;
 
-/* ─── UTILITIES ─── */
-function newId(){ return Math.random().toString(36).substr(2,10); }
+/* ═══════════════════════════════
+   TIMER ENGINE
+═══════════════════════════════ */
+const WRITE_SECS = 60;
+const VOTE_SECS  = 45;
+const RANK_SECS  = 60;
+const GUESS_SECS = 45;
+
+let _timerInterval = null;
+let _lastTickSec   = -1;
+
+// ringIds: array of element IDs for rings, numIds: array for number displays
+// totalDash: circumference (251.3 for r=40, 207.3 for r=33)
+function startTimer(timerEnd, durationSecs, ringIds, numIds, dashs, timerWrapIds, onExpire) {
+  clearInterval(_timerInterval);
+  _lastTickSec = -1;
+
+  _timerInterval = setInterval(() => {
+    const now      = Date.now();
+    const remaining= Math.max(0, timerEnd - now);
+    const secs     = Math.ceil(remaining / 1000);
+    const fraction = remaining / (durationSecs * 1000);
+
+    // Update numbers
+    numIds.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = secs; });
+
+    // Update rings
+    ringIds.forEach((rid, i) => {
+      const el = document.getElementById(rid); if (!el) return;
+      const dash = dashs[i] || 251.3;
+      el.style.strokeDashoffset = dash * (1 - fraction);
+      if (fraction <= 0.15)     el.style.stroke = 'var(--red)';
+      else if (fraction <= 0.35) el.style.stroke = 'var(--orange)';
+      else                       el.style.stroke = 'var(--cyan)';
+    });
+
+    // Danger class on wrappers
+    timerWrapIds.forEach(id => {
+      const el = document.getElementById(id); if (!el) return;
+      el.classList.toggle('timer-danger', fraction <= 0.15);
+      el.classList.toggle('timer-warn', fraction > 0.15 && fraction <= 0.35);
+    });
+
+    // Tick
+    if (secs <= 10 && secs > 0 && secs !== _lastTickSec) {
+      _lastTickSec = secs;
+      SFX.countdown();
+    }
+
+    if (remaining <= 0) {
+      clearInterval(_timerInterval);
+      if (onExpire && isHost) onExpire();
+    }
+  }, 150);
+}
+
+function stopTimer() { clearInterval(_timerInterval); }
+
+/* ═══════════════════════════════
+   CLIENT STATE
+═══════════════════════════════ */
+let myId      = localStorage.getItem('pId') || newId(8);
+localStorage.setItem('pId', myId);
+let myName    = '';
+let myEmoji   = '😎';
+let isHost    = false;
+let roomCode  = '';
+let roomUnsub = null;
+let roomSnap  = null;
+
+// Ranking local state
+let rankOrder     = [];
+let guessOrder    = [];
+let shuffledGuess = [];
+
+// Lobby join detection
+let prevPlayerCount = 0;
+
+// Advance guard
+let _advancing = false;
+
+/* ═══════════════════════════════
+   UTILITIES
+═══════════════════════════════ */
+function newId(len=10){ return Math.random().toString(36).substr(2, len); }
+
 function randCode(){
-  const c='ABCDEFGHJKLMNPQRSTUVWXYZ';
-  return Array.from({length:4},()=>c[Math.floor(Math.random()*c.length)]).join('');
+  const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  return Array.from({length:4}, () => c[Math.floor(Math.random()*c.length)]).join('');
 }
-function esc(s){ return s?String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'):''; }
-function show(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById('s-'+id).classList.add('active');
-}
-function showErr(msg){ document.getElementById('err-msg').textContent=msg; show('error'); }
 
-/* ─── EMOJI PICKER ─── */
+function esc(s){ return s ? String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') : ''; }
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('s-'+id);
+  if (el) el.classList.add('active');
+}
+
+function showErr(msg){ document.getElementById('err-msg').textContent = msg; show('error'); stopTimer(); }
+
+function calcSpeedBonus(submittedAt, timerEnd, durationSecs) {
+  if (!submittedAt || !timerEnd) return 0;
+  const timerStart = timerEnd - durationSecs * 1000;
+  const elapsed    = submittedAt - timerStart;
+  const remaining  = durationSecs * 1000 - elapsed;
+  const f          = remaining / (durationSecs * 1000);
+  if (f >= 0.66) return 3;
+  if (f >= 0.33) return 2;
+  if (f >  0)    return 1;
+  return 0;
+}
+
+/* ═══════════════════════════════
+   EMOJI PICKER
+═══════════════════════════════ */
+const EMOJIS = ['😎','🤩','🥳','😂','🤯','🦄','🐼','🦊','🐸','🎭',
+                '🚀','⚡','🔥','🌈','💎','🧠','👑','🎯','🍕','🎮',
+                '🏆','🤫','🤥','🧨','🎪'];
+
 function buildEmojiPicker(){
-  const g=document.getElementById('emoji-picker');
-  g.innerHTML='';
-  EMOJIS.forEach(e=>{
-    const b=document.createElement('button');
-    b.className='emj-btn'+(e===myEmoji?' sel':'');
-    b.textContent=e; b.type='button';
-    b.onclick=()=>{ myEmoji=e; g.querySelectorAll('.emj-btn').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); };
+  const g = document.getElementById('emoji-picker'); g.innerHTML = '';
+  EMOJIS.forEach(e => {
+    const b = document.createElement('button');
+    b.className = 'emj-btn' + (e === myEmoji ? ' sel' : '');
+    b.textContent = e; b.type = 'button';
+    b.onclick = () => {
+      myEmoji = e;
+      g.querySelectorAll('.emj-btn').forEach(x => x.classList.remove('sel'));
+      b.classList.add('sel');
+    };
     g.appendChild(b);
   });
 }
 
-/* ─── CREATE ROOM ─── */
+/* ═══════════════════════════════
+   SAFE ADVANCE (prevent double-trigger)
+═══════════════════════════════ */
+async function safeAdvance(newState, extras = {}) {
+  if (!isHost || _advancing) return;
+  _advancing = true;
+  try {
+    const snap = await get(ref(db, `rooms/${roomCode}/state`));
+    const cur  = snap.val();
+    const terminal = ['results','awards'];
+    if (cur === newState || terminal.includes(cur)) return;
+    await update(ref(db, `rooms/${roomCode}`), { state: newState, ...extras });
+  } catch(e){ console.error('advance error:', e); }
+  finally { setTimeout(() => { _advancing = false; }, 3000); }
+}
+
+/* ═══════════════════════════════
+   ROOM MANAGEMENT
+═══════════════════════════════ */
 async function createRoom(){
-  const code=randCode();
-  roomCode=code; isHost=true;
-  const initData={
-    hostId:myId, state:'lobby', round:0,
-    players:{ [myId]:{name:'👑 מנחה',emoji:'👑',score:0,isHost:true} }
+  SFX._ctx_get(); // init audio
+  const code = randCode();
+  roomCode = code; isHost = true;
+  const initData = {
+    hostId: myId,
+    state: 'lobby',
+    round: 0,
+    players: { [myId]: { name:'👑 מנחה', emoji:'👑', score:0, isHost:true } },
+    stats: {}
   };
-  try{
-    await set(ref(db,`rooms/${code}`),initData);
-    document.getElementById('host-code').textContent=code;
+  try {
+    await set(ref(db, `rooms/${code}`), initData);
+    document.getElementById('host-code').textContent = code;
     show('lobby-host');
     listenRoom(code);
-  }catch(e){ showErr('שגיאה: '+e.message); }
+  } catch(e){ showErr('שגיאה ביצירת חדר: ' + e.message); }
 }
 
-/* ─── JOIN ROOM ─── */
 async function joinRoom(){
-  const code=document.getElementById('join-code').value.trim().toUpperCase();
-  if(code.length!==4){ showJoinErr('אנא הכנס קוד של 4 אותיות'); return; }
-  try{
-    const snap=await get(ref(db,`rooms/${code}`));
-    if(!snap.exists()){ showJoinErr('חדר לא נמצא! בדוק שוב.'); return; }
-    roomCode=code; isHost=false;
-    document.getElementById('name-room-lbl').textContent='חדר: '+code;
+  SFX._ctx_get();
+  const code = document.getElementById('join-code').value.trim().toUpperCase();
+  if (code.length !== 4){ setJoinErr('אנא הכנס קוד של 4 אותיות'); return; }
+  try {
+    const snap = await get(ref(db, `rooms/${code}`));
+    if (!snap.exists()){ setJoinErr('חדר לא נמצא! בדוק שוב את הקוד.'); return; }
+    const d = snap.val();
+    if (!['lobby'].includes(d.state)){ setJoinErr('המשחק כבר התחיל — נסה להצטרף לחדר חדש.'); return; }
+    roomCode = code; isHost = false;
+    document.getElementById('name-room-lbl').textContent = 'חדר: ' + code;
     buildEmojiPicker();
     show('name');
-  }catch(e){ showJoinErr('שגיאה: '+e.message); }
+  } catch(e){ setJoinErr('שגיאה: ' + e.message); }
 }
-function showJoinErr(m){ const e=document.getElementById('join-err'); e.textContent=m; e.style.display='block'; }
 
-/* ─── SUBMIT PLAYER INFO ─── */
+function setJoinErr(m){ const e = document.getElementById('join-err'); e.textContent = m; e.style.display = 'block'; }
+
 async function submitPlayer(){
-  const n=document.getElementById('pname').value.trim();
-  if(!n){ setNameErr('אנא הכנס שם'); return; }
-  myName=n;
-  try{
-    await set(ref(db,`rooms/${roomCode}/players/${myId}`),{name:myName,emoji:myEmoji,score:0,isHost:false});
-    document.getElementById('pav').textContent=myEmoji;
-    document.getElementById('pnm').textContent=myName;
-    document.getElementById('proom').textContent=roomCode;
+  const n = document.getElementById('pname').value.trim();
+  if (!n){ setNameErr('אנא הכנס שם'); return; }
+  myName = n;
+  try {
+    await set(ref(db, `rooms/${roomCode}/players/${myId}`), {
+      name: myName, emoji: myEmoji, score: 0, isHost: false
+    });
+    document.getElementById('pav').textContent  = myEmoji;
+    document.getElementById('pnm').textContent  = myName;
+    document.getElementById('proom').textContent = roomCode;
     show('lobby-player');
     listenRoom(roomCode);
-  }catch(e){ setNameErr('שגיאה: '+e.message); }
+  } catch(e){ setNameErr('שגיאה: ' + e.message); }
 }
-function setNameErr(m){ const e=document.getElementById('name-err'); e.textContent=m; e.style.display='block'; }
+function setNameErr(m){ const e = document.getElementById('name-err'); e.textContent = m; e.style.display = 'block'; }
 
-/* ─── ROOM LISTENER ─── */
 function listenRoom(code){
-  if(roomUnsub) roomUnsub();
-  roomUnsub=onValue(ref(db,`rooms/${code}`),snap=>{
-    if(!snap.exists()){ showErr('החדר נסגר'); return; }
-    roomSnap=snap.val();
+  if (roomUnsub) roomUnsub();
+  roomUnsub = onValue(ref(db, `rooms/${code}`), snap => {
+    if (!snap.exists()){ showErr('החדר נסגר'); return; }
+    roomSnap = snap.val();
     handleUpdate(roomSnap);
-  });
+  }, err => { showErr('שגיאת חיבור: ' + err.message); });
 }
 
-/* ─── MAIN HANDLER ─── */
+/* ═══════════════════════════════
+   MAIN STATE HANDLER
+═══════════════════════════════ */
 function handleUpdate(d){
-  const {state,players={},answers={},votes={},rankings={}} = d;
-  if(state==='lobby')        return doLobby(players);
-  if(state==='game_selection') return doGameSel();
-  if(state==='writing')      return doWriting(d,answers);
-  if(state==='rank_ranker')  return doRankRanker(d);
-  if(state==='rank_guessing')return doRankGuessing(d,rankings);
-  if(state==='voting')       return doVoting(d,answers,votes);
-  if(state==='results')      return doResults(d,answers,votes,rankings);
+  const { state, players={}, answers={}, votes={}, rankings={} } = d;
+  if (state === 'lobby')         return doLobby(players);
+  if (state === 'game_selection') return doGameSel();
+  if (state === 'writing')        return doWriting(d, answers);
+  if (state === 'rank_ranker')    return doRankRanker(d);
+  if (state === 'rank_guessing')  return doRankGuessing(d, rankings);
+  if (state === 'voting')         return doVoting(d, answers, votes);
+  if (state === 'results')        return doResults(d, answers, votes, rankings);
+  if (state === 'awards')         return doAwards(d);
 }
 
-/* ─── LOBBY ─── */
+/* ═══════════════════════════════
+   LOBBY
+═══════════════════════════════ */
 function doLobby(players){
-  const plist=Object.values(players).filter(p=>!p.isHost);
-  if(isHost){
-    const cur=document.querySelector('.screen.active')?.id;
-    if(cur!=='s-lobby-host'){ show('lobby-host'); document.getElementById('host-code').textContent=roomCode; }
-    document.getElementById('pc').textContent=plist.length;
-    document.getElementById('lobby-grid').innerHTML=plist.map(p=>
-      `<div class="chip"><span style="font-size:1.3rem">${p.emoji}</span><span style="font-weight:700">${esc(p.name)}</span></div>`).join('');
-    const ok=plist.length>=2;
-    document.getElementById('start-btn').disabled=!ok;
-    document.getElementById('lobby-msg').textContent=ok?`✅ ${plist.length} שחקנים מוכנים!`:'⏳ ממתין... נדרשים לפחות 2 שחקנים';
+  stopTimer();
+  const plist = Object.values(players).filter(p => !p.isHost);
+  const count  = plist.length;
+
+  // Join sound
+  if (count > prevPlayerCount && prevPlayerCount >= 0) SFX.join();
+  prevPlayerCount = count;
+
+  if (isHost){
+    const cur = document.querySelector('.screen.active')?.id;
+    if (cur !== 's-lobby-host'){
+      show('lobby-host');
+      document.getElementById('host-code').textContent = roomCode;
+    }
+    document.getElementById('pc').textContent = count;
+    document.getElementById('lobby-grid').innerHTML = plist.map(p =>
+      `<div class="chip a-slide"><span style="font-size:1.25rem">${p.emoji}</span><span style="font-weight:700">${esc(p.name)}</span></div>`).join('');
+    const ok = count >= 2;
+    document.getElementById('start-btn').disabled = !ok;
+    const badge = document.getElementById('lobby-status-badge');
+    if (ok){ badge.textContent='✅ מוכן!'; badge.style.background='rgba(66,245,120,.2)'; badge.style.color='var(--green)'; }
+    else   { badge.textContent='⏳ ממתין'; badge.style.background='var(--border)'; badge.style.color='var(--muted)'; }
+    document.getElementById('lobby-msg').textContent = ok
+      ? `✅ ${count} שחקנים מוכנים — אפשר להתחיל!`
+      : `⏳ נדרשים לפחות 2 שחקנים (${count} מחוברים)`;
   } else {
-    const cur=document.querySelector('.screen.active')?.id;
-    if(cur==='s-name') return; // still filling name
+    const cur = document.querySelector('.screen.active')?.id;
+    if (cur === 's-name') return;
     show('lobby-player');
-    document.getElementById('player-lobby-grid').innerHTML=Object.values(players).map(p=>
-      `<div class="chip"><span style="font-size:1.2rem">${p.emoji}</span><span>${esc(p.name)}</span></div>`).join('');
-    document.getElementById('lobby-p-msg').textContent='ממתין שהמנחה יתחיל...';
+    document.getElementById('player-lobby-grid').innerHTML = Object.values(players).map(p =>
+      `<div class="chip"><span style="font-size:1.15rem">${p.emoji}</span><span>${esc(p.name)}</span></div>`).join('');
+    document.getElementById('lobby-p-msg').textContent = '⏳ ממתין שהמנחה יתחיל...';
   }
 }
 
-/* ─── GAME SELECTION ─── */
+/* ═══════════════════════════════
+   GAME SELECTION
+═══════════════════════════════ */
 function doGameSel(){
-  if(isHost){ show('game-sel'); return; }
+  stopTimer();
+  if (isHost){ show('game-sel'); return; }
   show('lobby-player');
-  document.getElementById('lobby-p-msg').textContent='🎮 המנחה בוחר משחק...';
+  document.getElementById('lobby-p-msg').textContent = '🎮 המנחה בוחר משחק...';
 }
 
-/* ─── WRITING ─── */
-function doWriting(d,answers){
-  const {currentGame:g,currentQuestion:q,players={}}=d;
-  const game=GAMES[g]; const myAns=answers[myId];
-  if(isHost){
+/* ═══════════════════════════════
+   WRITING PHASE
+═══════════════════════════════ */
+function doWriting(d, answers){
+  const { currentGame:g, currentQuestion:q, players={}, timerEnd, writeDuration=WRITE_SECS } = d;
+  const game   = GAMES[g];
+  const myAns  = answers[myId];
+
+  if (isHost){
     show('write-h');
-    document.getElementById('wh-badge').textContent=game.emoji+' '+game.name;
-    document.getElementById('wh-cat').textContent=q.cat||'';
-    document.getElementById('wh-q').textContent=q.text;
-    const nonHost=Object.entries(players).filter(([,p])=>!p.isHost);
-    const subIds=Object.keys(answers);
-    document.getElementById('write-sub-grid').innerHTML=nonHost.map(([id,p])=>{
-      const done=subIds.includes(id);
-      return `<div class="chip" style="${done?'border-color:var(--green)':''}">
+    document.getElementById('wh-badge').textContent  = game.emoji + ' ' + game.name;
+    document.getElementById('wh-cat').textContent    = q.cat || '';
+    document.getElementById('wh-q').textContent      = q.text;
+    document.getElementById('wh-title').textContent  = '⌨️ זמן כתיבה!';
+
+    const nonHost = Object.entries(players).filter(([,p]) => !p.isHost);
+    const subIds  = Object.keys(answers);
+    document.getElementById('write-sub-grid').innerHTML = nonHost.map(([id, p]) => {
+      const done = subIds.includes(id);
+      return `<div class="chip" style="${done?'border-color:var(--green);background:rgba(66,245,120,.06)':''}">
         <span>${p.emoji}</span><span>${done?'✅':'⏳'} ${esc(p.name)}</span></div>`;
     }).join('');
-    const wait=nonHost.length-subIds.length;
-    document.getElementById('write-wait-count').textContent=wait;
-    if(wait<=0 && nonHost.length>0) setTimeout(()=>moveToVoting(),1400);
+    const waiting = nonHost.length - subIds.length;
+    document.getElementById('write-wait-count').textContent = waiting;
+
+    if (timerEnd){
+      startTimer(timerEnd, writeDuration,
+        ['timer-ring-h'], ['timer-num-h'], [251.3], ['timer-host-wrap'],
+        () => { safeAdvance('voting', {forcedByTimer:true}); }
+      );
+    }
+    if (waiting <= 0 && nonHost.length > 0) setTimeout(() => safeAdvance('voting'), 1400);
+
   } else {
     show('write-p');
-    document.getElementById('wp-badge').textContent=game.emoji+' '+game.name;
-    document.getElementById('wp-cat').textContent=q.cat||'';
-    document.getElementById('wp-q').textContent=q.text;
-    document.getElementById('wp-av').textContent=myEmoji||players[myId]?.emoji||'😎';
-    document.getElementById('wp-nm').textContent=myName||players[myId]?.name||'שחקן';
-    if(myAns){
-      document.getElementById('write-input-area').style.display='none';
-      document.getElementById('write-done').style.display='flex';
+    document.getElementById('wp-badge').textContent = game.emoji + ' ' + game.name;
+    document.getElementById('wp-cat').textContent   = q.cat || '';
+    document.getElementById('wp-q').textContent     = q.text;
+    document.getElementById('wp-av').textContent    = myEmoji || players[myId]?.emoji || '😎';
+    document.getElementById('wp-nm').textContent    = myName  || players[myId]?.name  || 'שחקן';
+    document.getElementById('speed-hint').style.display = 'inline-flex';
+
+    if (timerEnd){
+      startTimer(timerEnd, writeDuration,
+        ['timer-ring-p'], ['timer-num-p'], [207.3], [],
+        () => { /* host handles */ }
+      );
+    }
+
+    if (myAns){
+      document.getElementById('write-input-area').style.display = 'none';
+      document.getElementById('write-done').style.display = 'flex';
     } else {
-      document.getElementById('write-input-area').style.display='block';
-      document.getElementById('write-done').style.display='none';
-      document.getElementById('sub-ans-btn').disabled=false;
+      document.getElementById('write-input-area').style.display = 'block';
+      document.getElementById('write-done').style.display = 'none';
+      document.getElementById('sub-ans-btn').disabled = false;
     }
   }
 }
 
 function updateCharCount(){
-  const v=document.getElementById('p-answer').value;
-  document.getElementById('char-count').textContent=v.length+'/120';
+  const v = document.getElementById('p-answer').value;
+  document.getElementById('char-count').textContent = v.length + '/140';
 }
 
 async function submitAnswer(){
-  const txt=document.getElementById('p-answer').value.trim();
-  if(!txt) return;
-  document.getElementById('sub-ans-btn').disabled=true;
-  try{
-    await set(ref(db,`rooms/${roomCode}/answers/${myId}`),{playerId:myId,playerName:myName,playerEmoji:myEmoji,text:txt});
-    document.getElementById('write-input-area').style.display='none';
-    document.getElementById('write-done').style.display='flex';
-  }catch(e){ document.getElementById('sub-ans-btn').disabled=false; alert('שגיאה בשליחה'); }
+  const txt = document.getElementById('p-answer').value.trim();
+  if (!txt) return;
+  document.getElementById('sub-ans-btn').disabled = true;
+  SFX.submit();
+  const d     = roomSnap || {};
+  const bonus = calcSpeedBonus(Date.now(), d.timerEnd, d.writeDuration || WRITE_SECS);
+  try {
+    await set(ref(db, `rooms/${roomCode}/answers/${myId}`), {
+      playerId:myId, playerName:myName, playerEmoji:myEmoji,
+      text:txt, submittedAt:Date.now(), speedBonus:bonus
+    });
+    document.getElementById('write-input-area').style.display = 'none';
+    const done = document.getElementById('write-done');
+    done.style.display = 'flex';
+    const bShow = document.getElementById('speed-bonus-show');
+    if (bonus > 0){
+      bShow.style.display = 'block';
+      bShow.innerHTML = `<span class="speed-badge" style="font-size:.9rem">⚡ +${bonus} בונוס מהירות!</span>`;
+    }
+  } catch(e){ document.getElementById('sub-ans-btn').disabled = false; alert('שגיאה בשליחה'); }
 }
 
-/* ─── RANK – RANKER ─── */
+/* ═══════════════════════════════
+   RANKING — RANKER
+═══════════════════════════════ */
 function doRankRanker(d){
-  const {currentQuestion:q,players={},rankings={}}=d;
-  if(isHost){
+  const { currentQuestion:q, players={}, rankings={}, timerEnd, rankDuration=RANK_SECS } = d;
+
+  if (isHost){
     show('write-h');
-    document.getElementById('wh-badge').textContent='📊 הדירוג הסודי – בחירת מדרג';
-    document.getElementById('wh-cat').textContent=q.cat||'';
-    document.getElementById('wh-q').textContent=q.text;
-    const rankerName=players[q.rankerId]?.name||'?';
-    document.getElementById('write-sub-grid').innerHTML=
-      `<div class="chip" style="border-color:var(--yellow)">👑 המדרג: ${esc(rankerName)}</div>`;
-    document.getElementById('write-wait-count').textContent=rankings?.official?'0':'1';
-    if(rankings?.official) setTimeout(()=>moveToRankGuessing(),800);
+    document.getElementById('wh-badge').textContent = '📊 הדירוג הסודי — המדרג בוחר';
+    document.getElementById('wh-cat').textContent   = q.cat || '';
+    document.getElementById('wh-q').textContent     = q.text;
+    document.getElementById('wh-title').textContent = '⏳ המדרג קובע סדר!';
+    const rankerName = players[q.rankerId]?.name || '?';
+    document.getElementById('write-sub-grid').innerHTML =
+      `<div class="chip" style="border-color:var(--yellow)">👑 מדרג: ${esc(rankerName)}</div>`;
+    document.getElementById('write-wait-count').textContent = rankings?.official ? '0' : '1';
+
+    if (timerEnd){
+      startTimer(timerEnd, rankDuration,
+        ['timer-ring-h'], ['timer-num-h'], [251.3], ['timer-host-wrap'],
+        () => safeAdvance('rank_guessing')
+      );
+    }
+    if (rankings?.official) setTimeout(() => safeAdvance('rank_guessing'), 700);
+
   } else {
-    const amRanker=myId===q.rankerId;
-    if(amRanker){
+    const amRanker = myId === q.rankerId;
+    if (amRanker){
       show('rank-me');
-      document.getElementById('rank-q').textContent=q.text;
-      if(rankOrder.length===0) buildRankItems(q.items||[]);
+      document.getElementById('rank-q').textContent = q.text;
+      if (rankOrder.length === 0) buildRankItems(q.items || []);
+      if (timerEnd){
+        startTimer(timerEnd, rankDuration,
+          ['timer-ring-r'], ['timer-num-r'], [207.3], [], () => {}
+        );
+      }
     } else {
       show('rank-guess');
-      document.getElementById('ranker-lbl').textContent='⏳ ממתין שׁ'+(players[q.rankerId]?.name||'המדרג')+' ידרג...';
-      document.getElementById('guess-q').textContent=q.text;
-      document.getElementById('guess-waiting').style.display='block';
-      document.getElementById('guess-active').style.display='none';
-      document.getElementById('guess-done').style.display='none';
+      document.getElementById('ranker-lbl').textContent =
+        '⏳ ממתין ש' + (players[q.rankerId]?.name || 'המדרג') + ' ידרג...';
+      document.getElementById('guess-q').textContent = q.text;
+      document.getElementById('guess-waiting').style.display = 'block';
+      document.getElementById('guess-active').style.display  = 'none';
+      document.getElementById('guess-done').style.display    = 'none';
+      document.getElementById('guess-timer-wrap').style.display = 'none';
     }
   }
 }
 
 function buildRankItems(items){
-  rankOrder=[];
-  const c=document.getElementById('rank-items');
-  c.innerHTML=items.map((item,i)=>
+  rankOrder = [];
+  const c = document.getElementById('rank-items');
+  c.innerHTML = items.map((item, i) =>
     `<div class="rank-item" id="ri-${i}" onclick="App.pickRank(${i})">
        <div class="rank-num" id="rn-${i}">?</div>
-       <span>${item}</span>
+       <span style="font-size:1rem">${item}</span>
      </div>`).join('');
 }
 
 function pickRank(idx){
-  const items=roomSnap?.currentQuestion?.items||[];
-  const pos=rankOrder.indexOf(idx);
-  if(pos!==-1){
-    rankOrder.splice(pos,1);
-    document.getElementById('rn-'+idx).textContent='?';
-    document.getElementById('rn-'+idx).style.background='var(--border)';
-    document.getElementById('rn-'+idx).style.color='var(--text)';
+  const items = roomSnap?.currentQuestion?.items || [];
+  const pos   = rankOrder.indexOf(idx);
+  if (pos !== -1){
+    rankOrder.splice(pos, 1);
+    document.getElementById('rn-'+idx).textContent = '?';
+    document.getElementById('rn-'+idx).style.background = 'var(--border)';
+    document.getElementById('rn-'+idx).style.color = 'var(--text)';
     document.getElementById('ri-'+idx).classList.remove('ranked');
-    rankOrder.forEach((i,p)=>{
-      document.getElementById('rn-'+i).textContent=p+1;
-    });
+    rankOrder.forEach((i, p) => { document.getElementById('rn-'+i).textContent = p+1; });
   } else {
     rankOrder.push(idx);
-    const p=rankOrder.length;
-    document.getElementById('rn-'+idx).textContent=p;
-    document.getElementById('rn-'+idx).style.background='var(--yellow)';
-    document.getElementById('rn-'+idx).style.color='#0a0a1a';
+    const p = rankOrder.length;
+    document.getElementById('rn-'+idx).textContent  = p;
+    document.getElementById('rn-'+idx).style.background = 'var(--yellow)';
+    document.getElementById('rn-'+idx).style.color  = '#09091a';
     document.getElementById('ri-'+idx).classList.add('ranked');
   }
-  const full=rankOrder.length===items.length;
-  document.getElementById('sub-rank-btn').disabled=!full;
-  if(rankOrder.length>0){
-    document.getElementById('rank-preview').style.display='block';
-    document.getElementById('rank-preview-list').innerHTML=rankOrder.map((i,p)=>
+  document.getElementById('sub-rank-btn').disabled = rankOrder.length !== items.length;
+  if (rankOrder.length > 0){
+    document.getElementById('rank-preview').style.display = 'block';
+    document.getElementById('rank-preview-list').innerHTML = rankOrder.map((i, p) =>
       `<div style="padding:3px 0;font-size:.88rem"><span style="color:var(--yellow);font-weight:700">${p+1}.</span> ${items[i]}</div>`).join('');
   } else {
-    document.getElementById('rank-preview').style.display='none';
+    document.getElementById('rank-preview').style.display = 'none';
   }
 }
 
 async function submitRanking(){
-  const items=roomSnap?.currentQuestion?.items||[];
-  const ordered=rankOrder.map(i=>items[i]);
-  document.getElementById('sub-rank-btn').disabled=true;
-  try{
-    await set(ref(db,`rooms/${roomCode}/rankings/official`),ordered);
-    rankOrder=[];
-    document.getElementById('sub-rank-btn').textContent='✅ נשלח!';
-  }catch(e){ document.getElementById('sub-rank-btn').disabled=false; alert('שגיאה'); }
+  const items   = roomSnap?.currentQuestion?.items || [];
+  const ordered = rankOrder.map(i => items[i]);
+  document.getElementById('sub-rank-btn').disabled = true;
+  SFX.submit();
+  try {
+    await set(ref(db, `rooms/${roomCode}/rankings/official`), ordered);
+    rankOrder = [];
+  } catch(e){ document.getElementById('sub-rank-btn').disabled = false; alert('שגיאה'); }
 }
 
-/* ─── RANK – GUESSING ─── */
-function doRankGuessing(d,rankings){
-  const {currentQuestion:q,players={}}=d;
-  const guesses=rankings?.guesses||{};
-  if(isHost){
+/* ═══════════════════════════════
+   RANKING — GUESSING
+═══════════════════════════════ */
+function doRankGuessing(d, rankings){
+  const { currentQuestion:q, players={}, timerEnd, guessDuration=GUESS_SECS } = d;
+  const guesses = rankings?.guesses || {};
+
+  if (isHost){
     show('write-h');
-    document.getElementById('wh-badge').textContent='📊 ניחוש הדירוג';
-    document.getElementById('wh-cat').textContent=q.cat||'';
-    document.getElementById('wh-q').textContent=q.text;
-    const nonHost=Object.entries(players).filter(([id,p])=>!p.isHost && id!==q.rankerId);
-    document.getElementById('write-sub-grid').innerHTML=nonHost.map(([id,p])=>{
-      const done=guesses[id];
-      return `<div class="chip" style="${done?'border-color:var(--green)':''}">
+    document.getElementById('wh-badge').textContent = '📊 ניחוש הדירוג';
+    document.getElementById('wh-cat').textContent   = q.cat || '';
+    document.getElementById('wh-q').textContent     = q.text;
+    document.getElementById('wh-title').textContent = '🔮 השחקנים מנחשים!';
+
+    const nonHost = Object.entries(players).filter(([id, p]) => !p.isHost && id !== q.rankerId);
+    document.getElementById('write-sub-grid').innerHTML = nonHost.map(([id, p]) => {
+      const done = guesses[id];
+      return `<div class="chip" style="${done?'border-color:var(--cyan)':''}">
         <span>${p.emoji}</span><span>${done?'✅':'⏳'} ${esc(p.name)}</span></div>`;
     }).join('');
-    const wait=nonHost.filter(([id])=>!guesses[id]).length;
-    document.getElementById('write-wait-count').textContent=wait;
-    if(wait<=0 && nonHost.length>0) setTimeout(()=>moveToResults(),1400);
+    const waiting = nonHost.filter(([id]) => !guesses[id]).length;
+    document.getElementById('write-wait-count').textContent = waiting;
+
+    if (timerEnd){
+      startTimer(timerEnd, guessDuration,
+        ['timer-ring-h'], ['timer-num-h'], [251.3], ['timer-host-wrap'],
+        () => safeAdvance('results')
+      );
+    }
+    if (waiting <= 0 && nonHost.length > 0) setTimeout(() => safeAdvance('results'), 1400);
+
   } else {
-    const amRanker=myId===q.rankerId;
-    if(amRanker){
+    const amRanker = myId === q.rankerId;
+    if (amRanker){
       show('rank-guess');
-      document.getElementById('ranker-lbl').textContent='👑 אתה הייתה המדרג! ממתין לניחושים...';
-      document.getElementById('guess-q').textContent=q.text;
-      document.getElementById('guess-waiting').style.display='block';
-      document.getElementById('guess-active').style.display='none';
-      document.getElementById('guess-done').style.display='none';
-    } else if(guesses[myId]){
+      document.getElementById('ranker-lbl').textContent = '👑 אתה הייתה המדרג! ממתין לניחושים...';
+      document.getElementById('guess-q').textContent    = q.text;
+      document.getElementById('guess-waiting').style.display = 'block';
+      document.getElementById('guess-active').style.display  = 'none';
+      document.getElementById('guess-done').style.display    = 'none';
+      document.getElementById('guess-timer-wrap').style.display = 'none';
+    } else if (guesses[myId]){
       show('rank-guess');
-      document.getElementById('guess-waiting').style.display='none';
-      document.getElementById('guess-active').style.display='none';
-      document.getElementById('guess-done').style.display='block';
+      document.getElementById('guess-waiting').style.display = 'none';
+      document.getElementById('guess-active').style.display  = 'none';
+      document.getElementById('guess-done').style.display    = 'block';
+      document.getElementById('guess-timer-wrap').style.display = 'none';
     } else {
       show('rank-guess');
-      const rankerName=players[q.rankerId]?.name||'המדרג';
-      document.getElementById('ranker-lbl').textContent='🔮 נחש את הדירוג של '+rankerName+'!';
-      document.getElementById('guess-q').textContent=q.text;
-      document.getElementById('guess-waiting').style.display='none';
-      document.getElementById('guess-active').style.display='block';
-      document.getElementById('guess-done').style.display='none';
-      if(shuffledGuess.length===0) buildGuessItems(q.items||[]);
+      const rankerName = players[q.rankerId]?.name || 'המדרג';
+      document.getElementById('ranker-lbl').textContent = '🔮 נחש את הדירוג של ' + rankerName + '!';
+      document.getElementById('guess-q').textContent    = q.text;
+      document.getElementById('guess-waiting').style.display = 'none';
+      document.getElementById('guess-active').style.display  = 'block';
+      document.getElementById('guess-done').style.display    = 'none';
+      document.getElementById('guess-timer-wrap').style.display = 'block';
+      if (shuffledGuess.length === 0) buildGuessItems(q.items || []);
+      if (timerEnd){
+        startTimer(timerEnd, guessDuration,
+          ['timer-ring-g'], ['timer-num-g'], [207.3], [], () => {}
+        );
+      }
     }
   }
 }
 
 function buildGuessItems(items){
-  guessOrder=[];
-  shuffledGuess=[...items].sort(()=>Math.random()-.5);
-  const c=document.getElementById('guess-items');
-  c.innerHTML=shuffledGuess.map((item,i)=>
+  guessOrder    = [];
+  shuffledGuess = [...items].sort(() => Math.random() - .5);
+  const c = document.getElementById('guess-items');
+  c.innerHTML = shuffledGuess.map((item, i) =>
     `<div class="rank-item" id="gi-${i}" onclick="App.pickGuess(${i})">
        <div class="rank-num" id="gn-${i}">?</div>
-       <span>${item}</span>
+       <span style="font-size:1rem">${item}</span>
      </div>`).join('');
 }
 
 function pickGuess(displayIdx){
-  const items=roomSnap?.currentQuestion?.items||[];
-  const pos=guessOrder.indexOf(displayIdx);
-  if(pos!==-1){
-    guessOrder.splice(pos,1);
-    document.getElementById('gn-'+displayIdx).textContent='?';
-    document.getElementById('gn-'+displayIdx).style.background='var(--border)';
-    document.getElementById('gn-'+displayIdx).style.color='var(--text)';
+  const items = roomSnap?.currentQuestion?.items || [];
+  const pos   = guessOrder.indexOf(displayIdx);
+  if (pos !== -1){
+    guessOrder.splice(pos, 1);
+    document.getElementById('gn-'+displayIdx).textContent = '?';
+    document.getElementById('gn-'+displayIdx).style.background = 'var(--border)';
+    document.getElementById('gn-'+displayIdx).style.color = 'var(--text)';
     document.getElementById('gi-'+displayIdx).classList.remove('ranked');
-    guessOrder.forEach((i,p)=>{ document.getElementById('gn-'+i).textContent=p+1; });
+    guessOrder.forEach((i, p) => { document.getElementById('gn-'+i).textContent = p+1; });
   } else {
     guessOrder.push(displayIdx);
-    const p=guessOrder.length;
-    document.getElementById('gn-'+displayIdx).textContent=p;
-    document.getElementById('gn-'+displayIdx).style.background='var(--cyan)';
-    document.getElementById('gn-'+displayIdx).style.color='#0a0a1a';
+    const p = guessOrder.length;
+    document.getElementById('gn-'+displayIdx).textContent  = p;
+    document.getElementById('gn-'+displayIdx).style.background = 'var(--cyan)';
+    document.getElementById('gn-'+displayIdx).style.color  = '#09091a';
     document.getElementById('gi-'+displayIdx).classList.add('ranked');
   }
-  const full=guessOrder.length===items.length;
-  document.getElementById('sub-guess-btn').disabled=!full;
-  if(guessOrder.length>0){
-    document.getElementById('guess-preview').style.display='block';
-    document.getElementById('guess-preview-list').innerHTML=guessOrder.map((i,p)=>
+  document.getElementById('sub-guess-btn').disabled = guessOrder.length !== items.length;
+  if (guessOrder.length > 0){
+    document.getElementById('guess-preview').style.display = 'block';
+    document.getElementById('guess-preview-list').innerHTML = guessOrder.map((i, p) =>
       `<div style="padding:3px 0;font-size:.88rem"><span style="color:var(--cyan);font-weight:700">${p+1}.</span> ${shuffledGuess[i]}</div>`).join('');
-  } else {
-    document.getElementById('guess-preview').style.display='none';
-  }
+  } else { document.getElementById('guess-preview').style.display = 'none'; }
 }
 
 async function submitGuess(){
-  const items=roomSnap?.currentQuestion?.items||[];
-  const ordered=guessOrder.map(i=>shuffledGuess[i]);
-  document.getElementById('sub-guess-btn').disabled=true;
-  try{
-    await set(ref(db,`rooms/${roomCode}/rankings/guesses/${myId}`),ordered);
-    guessOrder=[]; shuffledGuess=[];
-    document.getElementById('guess-active').style.display='none';
-    document.getElementById('guess-done').style.display='block';
-  }catch(e){ document.getElementById('sub-guess-btn').disabled=false; alert('שגיאה'); }
+  const items   = roomSnap?.currentQuestion?.items || [];
+  const ordered = guessOrder.map(i => shuffledGuess[i]);
+  document.getElementById('sub-guess-btn').disabled = true;
+  SFX.submit();
+  try {
+    await set(ref(db, `rooms/${roomCode}/rankings/guesses/${myId}`), ordered);
+    guessOrder = []; shuffledGuess = [];
+    document.getElementById('guess-active').style.display = 'none';
+    document.getElementById('guess-done').style.display   = 'block';
+    stopTimer();
+  } catch(e){ document.getElementById('sub-guess-btn').disabled = false; alert('שגיאה'); }
 }
 
-async function moveToRankGuessing(){
-  const snap=await get(ref(db,`rooms/${roomCode}/state`));
-  if(snap.val()==='rank_guessing') return;
-  await update(ref(db,`rooms/${roomCode}`),{state:'rank_guessing'});
-}
-
-/* ─── VOTING ─── */
-async function moveToVoting(){
-  const snap=await get(ref(db,`rooms/${roomCode}/state`));
-  if(['voting','results'].includes(snap.val())) return;
-  const d=roomSnap||{};
-  if(d.currentGame==='liar'){
-    const q=d.currentQuestion||{};
-    await set(ref(db,`rooms/${roomCode}/answers/real`),{
-      playerId:'real',playerName:'התשובה האמיתית',playerEmoji:'📚',text:q.real||'?',isReal:true
-    });
+/* ═══════════════════════════════
+   VOTING
+═══════════════════════════════ */
+async function prepareVoting(d, answers){
+  // Add real answer for liar game
+  if (d.currentGame === 'liar'){
+    const realSnap = await get(ref(db, `rooms/${roomCode}/answers/real`));
+    if (!realSnap.exists()){
+      const q = d.currentQuestion || {};
+      await set(ref(db, `rooms/${roomCode}/answers/real`), {
+        playerId:'real', playerName:'התשובה האמיתית', playerEmoji:'📚',
+        text: q.real || '?', isReal: true
+      });
+    }
   }
-  await update(ref(db,`rooms/${roomCode}`),{state:'voting'});
 }
 
-async function moveToResults(){
-  const snap=await get(ref(db,`rooms/${roomCode}/state`));
-  if(snap.val()==='results') return;
-  await update(ref(db,`rooms/${roomCode}`),{state:'results'});
-}
+function doVoting(d, answers, votes){
+  const { currentGame:g, currentQuestion:q, players={}, timerEnd, voteDuration=VOTE_SECS } = d;
+  const game   = GAMES[g];
+  const ansList = Object.entries(answers);
 
-function doVoting(d,answers,votes){
-  const {currentGame:g,currentQuestion:q,players={}}=d;
-  const game=GAMES[g]; const ansList=Object.entries(answers);
-  if(isHost){
+  if (isHost){
     show('vote-h');
-    document.getElementById('vh-cat').textContent=q.cat||'';
-    document.getElementById('vh-q').textContent=q.text.split('\n')[0];
-    const tally={};
-    Object.values(votes).forEach(v=>{tally[v]=(tally[v]||0)+1;});
-    document.getElementById('vh-answers').innerHTML=ansList.map(([id,a])=>
+    document.getElementById('vh-badge').textContent = game.emoji + ' ' + game.name;
+    document.getElementById('vh-cat').textContent   = q.cat || '';
+    document.getElementById('vh-q').textContent     = q.text.split('\n')[0];
+
+    const tally = {};
+    Object.values(votes).forEach(v => { tally[v] = (tally[v]||0) + 1; });
+
+    document.getElementById('vh-answers').innerHTML = ansList.map(([id, a]) =>
       `<div style="background:var(--card2);border-radius:12px;padding:14px;border:1px solid var(--border);text-align:right">
-        <div style="font-size:.8rem;color:var(--muted);margin-bottom:6px">${a.playerEmoji} ${a.isReal?'📚 (אמיתי!)':''}</div>
-        <div style="font-weight:600;font-size:.95rem;margin-bottom:8px">${esc(a.text)}</div>
-        <div style="color:var(--yellow);font-weight:700;font-size:.88rem">🗳️ ${tally[id]||0} קולות</div>
+        <div style="font-size:.78rem;color:var(--muted);margin-bottom:5px">${a.isReal?'📚 [אמיתי]':a.playerEmoji+' ???'}</div>
+        <div style="font-weight:600;font-size:.95rem;margin-bottom:8px;line-height:1.4">${esc(a.text)}</div>
+        <div style="color:var(--yellow);font-weight:700;font-size:.85rem">🗳️ ${tally[id]||0} קולות</div>
        </div>`).join('');
-    const voterIds=Object.keys(players).filter(id=>!players[id]?.isHost);
-    document.getElementById('voted-n').textContent=Object.keys(votes).length;
-    document.getElementById('total-voters').textContent=voterIds.length;
-    if(Object.keys(votes).length>=voterIds.length && voterIds.length>0)
-      setTimeout(()=>moveToResults(),1500);
+
+    const voterIds = Object.keys(players).filter(id => !players[id]?.isHost);
+    document.getElementById('voted-n').textContent    = Object.keys(votes).length;
+    document.getElementById('total-voters').textContent = voterIds.length;
+
+    if (timerEnd){
+      startTimer(timerEnd, voteDuration,
+        ['timer-ring-vh'], ['timer-num-vh'], [251.3], [],
+        () => safeAdvance('results')
+      );
+    }
+    if (Object.keys(votes).length >= voterIds.length && voterIds.length > 0)
+      setTimeout(() => safeAdvance('results'), 1500);
+
+    // Prepare liar real answer
+    prepareVoting(d, answers);
+
   } else {
-    const myVote=votes[myId];
+    const myVote = votes[myId];
     show('vote-p');
-    document.getElementById('vp-badge').textContent=game.emoji+' '+game.name;
-    document.getElementById('vp-cat').textContent=q.cat||'';
-    document.getElementById('vp-q').textContent=q.text.split('\n')[0];
-    document.getElementById('vp-av').textContent=myEmoji||players[myId]?.emoji||'😎';
-    document.getElementById('vp-nm').textContent=myName||players[myId]?.name||'שחקן';
-    document.getElementById('vote-instr').textContent=
-      g==='liar'?'🔍 מה לדעתך היא התשובה האמיתית?':'👆 הצבע על האפשרות הכי טובה!';
-    if(myVote){
-      document.getElementById('vote-answers').style.display='none';
-      document.getElementById('vote-done').style.display='flex';
+    document.getElementById('vp-badge').textContent = game.emoji + ' ' + game.name;
+    document.getElementById('vp-cat').textContent   = q.cat || '';
+    document.getElementById('vp-q').textContent     = q.text.split('\n')[0];
+    document.getElementById('vote-instr').textContent =
+      g === 'liar' ? '🔍 מה לדעתך התשובה האמיתית?' : '👆 הצבע על האפשרות הכי טובה!';
+
+    if (timerEnd){
+      startTimer(timerEnd, voteDuration,
+        ['timer-ring-v'], ['timer-num-v'], [207.3], [], () => {}
+      );
+    }
+
+    if (myVote){
+      document.getElementById('vote-answers').style.display = 'none';
+      document.getElementById('vote-done').style.display    = 'flex';
+      stopTimer();
     } else {
-      document.getElementById('vote-answers').style.display='flex';
-      document.getElementById('vote-done').style.display='none';
-      const eligible=g==='liar'?ansList:ansList.filter(([id])=>id!==myId);
-      const shuffled=[...eligible].sort(()=>Math.random()-.5);
-      document.getElementById('vote-answers').innerHTML=shuffled.map(([id,a])=>
+      document.getElementById('vote-answers').style.display = 'flex';
+      document.getElementById('vote-done').style.display    = 'none';
+      const eligible = g === 'liar'
+        ? ansList
+        : ansList.filter(([id]) => id !== myId);
+      const shuffled = [...eligible].sort(() => Math.random() - .5);
+      document.getElementById('vote-answers').innerHTML = shuffled.map(([id, a]) =>
         `<div class="ans-card" onclick="App.castVote('${id}')">
-           <div style="font-size:.78rem;color:var(--muted);margin-bottom:6px">📝 תשובה אנונימית</div>
-           <div style="font-size:1rem;font-weight:600">${esc(a.text)}</div>
+           <div style="font-size:.75rem;color:var(--muted);margin-bottom:5px">📝 תשובה אנונימית</div>
+           <div style="font-size:1rem;font-weight:600;line-height:1.45">${esc(a.text)}</div>
          </div>`).join('');
     }
   }
 }
 
 async function castVote(answerId){
-  try{
-    await set(ref(db,`rooms/${roomCode}/votes/${myId}`),answerId);
-    document.getElementById('vote-answers').style.display='none';
-    document.getElementById('vote-done').style.display='flex';
-  }catch(e){ alert('שגיאה בהצבעה'); }
+  SFX.submit();
+  try {
+    await set(ref(db, `rooms/${roomCode}/votes/${myId}`), answerId);
+    document.getElementById('vote-answers').style.display = 'none';
+    document.getElementById('vote-done').style.display    = 'flex';
+    stopTimer();
+  } catch(e){ alert('שגיאה בהצבעה'); }
 }
 
-/* ─── RESULTS ─── */
-async function doResults(d,answers,votes,rankings){
+/* ═══════════════════════════════
+   RESULTS
+═══════════════════════════════ */
+async function doResults(d, answers, votes, rankings){
+  stopTimer();
   show('results');
-  document.getElementById('host-next').style.display=isHost?'block':'none';
+  document.getElementById('host-next-btns').style.display = isHost ? 'block' : 'none';
 
-  // Only host calculates and writes scores + reveals
-  if(isHost){
-    await calcAndWriteResults(d,answers,votes,rankings);
+  if (isHost){
+    // Small delay to let all clients' Firebase writes settle
+    await new Promise(r => setTimeout(r, 600));
+    await calcAndWriteResults(d, answers, votes, rankings);
   }
 
-  // Both host and player read reveals after a moment
-  setTimeout(async()=>{
-    const snap=await get(ref(db,`rooms/${roomCode}`));
-    const fresh=snap.val()||{};
+  // All clients read fresh reveals after host writes
+  setTimeout(async () => {
+    const snap  = await get(ref(db, `rooms/${roomCode}`));
+    const fresh = snap.val() || {};
     renderResults(fresh);
-  }, isHost?2500:3000);
+    SFX.reveal();
+  }, isHost ? 2200 : 3000);
 }
 
-async function calcAndWriteResults(d,answers,votes,rankings){
-  const {currentGame:g,currentQuestion:q,players={}}=d;
-  const scoreUpdates={};
-  const reveals=[];
+async function calcAndWriteResults(d, answers, votes, rankings){
+  const { currentGame:g, currentQuestion:q, players={}, timerEnd, writeDuration=WRITE_SECS, stats:prevStats={} } = d;
 
-  if(g==='confession'||g==='auction'){
-    const tally={};
-    Object.values(votes).forEach(v=>{tally[v]=(tally[v]||0)+1;});
-    const sorted=Object.entries(answers).sort((a,b)=>(tally[b[0]]||0)-(tally[a[0]]||0));
-    sorted.forEach(([id,a],idx)=>{
-      const vv=tally[id]||0;
-      const pts=idx===0?3:vv>0?1:0;
-      if(players[a.playerId]){
-        scoreUpdates[`players/${a.playerId}/score`]=(players[a.playerId]?.score||0)+pts;
-      }
-      reveals.push({em:a.playerEmoji,nm:a.playerName,txt:a.text,votes:vv,pts,win:idx===0});
+  const scoreUpdates = {};
+  const statUpdates  = {};
+  const reveals      = [];
+
+  // Helper to add score
+  const addScore = (pid, pts) => {
+    if (!players[pid] || players[pid]?.isHost) return;
+    const key = `players/${pid}/score`;
+    scoreUpdates[key] = (scoreUpdates[key] ?? (players[pid]?.score || 0)) + pts;
+  };
+
+  // Helper stat add
+  const addStat = (pid, key, val) => {
+    if (!pid || !players[pid] || players[pid]?.isHost) return;
+    const sk = `stats/${pid}/${key}`;
+    statUpdates[sk] = (statUpdates[sk] ?? (prevStats[pid]?.[key] || 0)) + val;
+  };
+
+  if (g === 'confession' || g === 'auction'){
+    const tally = {};
+    Object.values(votes).forEach(v => { tally[v] = (tally[v]||0)+1; });
+    const sorted = Object.entries(answers).sort((a,b) => (tally[b[0]]||0) - (tally[a[0]]||0));
+
+    sorted.forEach(([id, a], idx) => {
+      const vv    = tally[id] || 0;
+      const bonus = a.speedBonus || 0;
+      const base  = idx === 0 ? 3 : vv > 0 ? 1 : 0;
+      const pts   = base + (idx === 0 ? bonus : 0); // speed bonus only for winner
+      addScore(a.playerId, pts);
+      addStat(a.playerId, 'votesReceived', vv);
+      if (a.submittedAt && timerEnd)
+        addStat(a.playerId, 'totalResponseMs', Math.min(a.submittedAt-(timerEnd-writeDuration*1000), writeDuration*1000));
+      addStat(a.playerId, 'submissions', 1);
+      reveals.push({ em:a.playerEmoji, nm:a.playerName, txt:a.text, votes:vv, pts, speedBonus:bonus, win:idx===0 });
     });
 
-  } else if(g==='liar'){
-    const tally={};
-    Object.values(votes).forEach(v=>{tally[v]=(tally[v]||0)+1;});
-    // Correct guessers
-    Object.entries(votes).forEach(([voter,aid])=>{
-      if(aid==='real'&&players[voter]){
-        scoreUpdates[`players/${voter}/score`]=(players[voter]?.score||0)+2;
-      }
-    });
-    // Fools
-    Object.entries(answers).filter(([id])=>id!=='real').forEach(([id,a])=>{
-      const fooled=tally[id]||0;
-      if(fooled>0&&players[a.playerId]){
-        scoreUpdates[`players/${a.playerId}/score`]=(players[a.playerId]?.score||0)+fooled;
-      }
-      reveals.push({em:a.playerEmoji,nm:a.playerName,txt:a.text,votes:tally[id]||0,pts:fooled,win:false,fake:true});
-    });
-    reveals.unshift({em:'📚',nm:'התשובה האמיתית היתה:',txt:q.real||'?',votes:tally['real']||0,pts:0,win:false,real:true});
+  } else if (g === 'liar'){
+    const tally = {};
+    Object.values(votes).forEach(v => { tally[v] = (tally[v]||0)+1; });
+    const realVotes = tally['real'] || 0;
 
-  } else if(g==='ranking'){
-    const official=rankings?.official||[];
-    const guesses=rankings?.guesses||{};
-    reveals.push({em:'👑',nm:'הדירוג הרשמי',txt:official.join(' › '),votes:0,pts:0,win:false,official:true});
-    Object.entries(guesses).forEach(([pid,guess])=>{
-      let correct=0;
-      official.forEach((item,pos)=>{ if(guess[pos]===item) correct++; });
-      const pts=correct*2;
-      if(players[pid]){
-        scoreUpdates[`players/${pid}/score`]=(players[pid]?.score||0)+pts;
+    // Real answer reveal
+    const realAns = answers['real'];
+    reveals.push({ em:'📚', nm:'התשובה האמיתית היתה:', txt:q.real || (realAns?.text||'?'), votes:realVotes, pts:0, real:true });
+
+    // Correct guessers get points
+    Object.entries(votes).forEach(([voter, aid]) => {
+      if (aid === 'real'){
+        const bonus = 0; // no speed bonus for guessing real
+        addScore(voter, 2);
+        addStat(voter, 'votesReceived', 1);
       }
+    });
+
+    // Liars get points for fooling
+    Object.entries(answers).filter(([id]) => id !== 'real').forEach(([id, a]) => {
+      const fooled = tally[id] || 0;
+      const bonus  = a.speedBonus || 0;
+      if (fooled > 0) addScore(a.playerId, fooled + bonus);
+      addStat(a.playerId, 'liesDecieved', fooled);
+      addStat(a.playerId, 'votesReceived', fooled);
+      if (a.submittedAt && timerEnd)
+        addStat(a.playerId, 'totalResponseMs', Math.min(a.submittedAt-(timerEnd-writeDuration*1000), writeDuration*1000));
+      addStat(a.playerId, 'submissions', 1);
+      reveals.push({ em:a.playerEmoji, nm:a.playerName, txt:a.text, votes:fooled, pts:fooled+bonus, speedBonus:bonus, fake:true });
+    });
+
+  } else if (g === 'ranking'){
+    const official = rankings?.official || [];
+    const guesses  = rankings?.guesses || {};
+    reveals.push({ em:'👑', nm:'הדירוג הרשמי', txt:official.join(' ➜ '), pts:0, official:true });
+
+    Object.entries(guesses).forEach(([pid, guess]) => {
+      let correct = 0;
+      official.forEach((item, pos) => { if (guess[pos] === item) correct++; });
+      const pts = correct * 2;
+      addScore(pid, pts);
+      addStat(pid, 'votesReceived', correct); // "votes" = correct guesses for ranking
+      addStat(pid, 'submissions', 1);
       reveals.push({
-        em:players[pid]?.emoji||'😎',
-        nm:players[pid]?.name||'שחקן',
-        txt:`${guess.join(' › ')} — ניחש ${correct}/4 נכון`,
-        votes:correct,pts,win:false
+        em:players[pid]?.emoji || '😎',
+        nm:players[pid]?.name  || 'שחקן',
+        txt:`ניחש ${correct}/${official.length} נכון: ${guess.join(' ➜ ')}`,
+        votes:correct, pts, win:false
       });
     });
   }
 
-  const updates={...scoreUpdates, reveals};
-  try{ await update(ref(db,`rooms/${roomCode}`),updates); }catch(e){ console.error(e); }
+  const updates = { ...scoreUpdates, ...statUpdates, reveals };
+  try { await update(ref(db, `rooms/${roomCode}`), updates); }
+  catch(e){ console.error('Results write error:', e); }
 }
 
 function renderResults(d){
-  const reveals=d.reveals||[];
-  const players=d.players||{};
-  const gameName=GAMES[d.currentGame]?.name||'';
+  const reveals  = d.reveals  || [];
+  const players  = d.players  || {};
+  const gameName = GAMES[d.currentGame]?.name || '';
 
-  document.getElementById('res-title').textContent='🎊 תוצאות!';
-  document.getElementById('res-sub').textContent=gameName;
+  document.getElementById('res-title').textContent = '🎊 תוצאות!';
+  document.getElementById('res-sub').textContent   = gameName;
+  const hasWinner = reveals.some(r => r.win);
+  document.getElementById('res-trophy').textContent = hasWinner ? '🏆' : '🎊';
 
-  const hasWinner=reveals.some(r=>r.win);
-  document.getElementById('res-trophy').textContent=hasWinner?'🏆':'🎊';
-
-  document.getElementById('res-reveals').innerHTML=reveals.map((r,i)=>`
-    <div class="lb-row a-slide" style="margin-bottom:12px;animation-delay:${i*.12}s;
-      ${r.win?'border:2px solid var(--yellow)':''}
-      ${r.real?'border:2px solid var(--cyan)':''}
-      ${r.official?'border:2px solid var(--pink)':''}">
-      <span style="font-size:1.8rem;flex-shrink:0">${r.em}</span>
-      <div style="flex:1;text-align:right;overflow:hidden">
-        <div style="font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.nm)}</div>
-        <div style="color:var(--muted);font-size:.8rem;margin-top:2px;white-space:pre-wrap;word-break:break-word">${esc(r.txt)}</div>
+  document.getElementById('res-reveals').innerHTML = reveals.map((r, i) => `
+    <div class="lb-row a-slide" style="margin-bottom:12px;animation-delay:${i*.13}s;
+      ${r.win?'border-color:var(--yellow);box-shadow:0 0 20px rgba(245,230,66,.22)':''}
+      ${r.real?'border-color:var(--cyan)':''}
+      ${r.official?'border-color:var(--pink)':''}">
+      <span style="font-size:1.7rem;flex-shrink:0">${r.em}</span>
+      <div style="flex:1;text-align:right;overflow:hidden;min-width:0">
+        <div style="font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.nm)}</div>
+        <div style="color:var(--muted);font-size:.78rem;margin-top:2px;word-break:break-word;white-space:pre-wrap">${esc(r.txt)}</div>
+        ${r.speedBonus>0?`<div class="speed-badge" style="margin-top:4px;font-size:.72rem">⚡ +${r.speedBonus} מהירות</div>`:''}
       </div>
-      ${r.votes>0?`<div style="color:var(--muted);font-size:.78rem;white-space:nowrap">🗳️${r.votes}</div>`:''}
-      ${r.pts>0?`<div style="background:var(--yellow);color:#0a0a1a;border-radius:8px;padding:4px 10px;font-weight:900;font-size:.88rem;white-space:nowrap">+${r.pts}</div>`:''}
-      ${r.win?'<span style="font-size:1.4rem">🏆</span>':''}
-      ${r.real?'<span style="font-size:1.4rem">✅</span>':''}
+      ${r.votes>0?`<div style="color:var(--muted);font-size:.76rem;white-space:nowrap">🗳️${r.votes}</div>`:''}
+      ${r.pts>0?`<div style="background:var(--yellow);color:#09091a;border-radius:8px;padding:4px 10px;font-weight:900;font-size:.85rem;white-space:nowrap">+${r.pts}</div>`:''}
+      ${r.win?'<span style="font-size:1.35rem">🏆</span>':''}
+      ${r.real?'<span style="font-size:1.35rem">✅</span>':''}
     </div>`).join('');
 
-  const sorted=Object.entries(players).filter(([,p])=>!p.isHost)
-    .sort((a,b)=>(b[1].score||0)-(a[1].score||0));
-  const max=sorted[0]?.[1]?.score||1;
-  document.getElementById('leaderboard').innerHTML=sorted.map(([,p],i)=>`
-    <div class="lb-row">
-      <div style="font-size:1.2rem;font-weight:900;color:var(--muted);width:22px">${i+1}</div>
-      <span style="font-size:1.4rem">${p.emoji}</span>
+  renderLeaderboard('leaderboard', players);
+
+  if (hasWinner) launchConfetti('medium');
+}
+
+function renderLeaderboard(elId, players){
+  const sorted = Object.entries(players)
+    .filter(([,p]) => !p.isHost)
+    .sort((a,b) => (b[1].score||0) - (a[1].score||0));
+  const max = sorted[0]?.[1]?.score || 1;
+
+  document.getElementById(elId).innerHTML = sorted.map(([,p], i) => {
+    const pct  = Math.max(4, ((p.score||0)/max)*100);
+    const grad = i===0?'linear-gradient(90deg,var(--yellow),var(--orange))':
+                 i===1?'linear-gradient(90deg,var(--muted),#ccc)':
+                        'linear-gradient(90deg,var(--cyan),var(--purple))';
+    return `<div class="lb-row ${i===0?'lb-1st':i===1?'lb-2nd':''}">
+      <div style="font-size:1.1rem;font-weight:900;color:${i===0?'var(--yellow)':i===1?'var(--muted)':'var(--muted)'};width:22px">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div>
+      <span style="font-size:1.35rem">${p.emoji}</span>
       <div style="flex:1">
-        <div style="font-weight:700">${esc(p.name)}</div>
-        <div class="prog-bar"><div class="prog-fill" style="width:${Math.max(5,((p.score||0)/max)*100)}%"></div></div>
+        <div style="font-weight:700;font-size:.92rem">${esc(p.name)}</div>
+        <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${grad}"></div></div>
       </div>
-      <div style="font-size:1.2rem;font-weight:900;color:var(--yellow)">${p.score||0}</div>
-    </div>`).join('');
-
-  if(hasWinner) launchConfetti();
+      <div style="font-size:1.15rem;font-weight:900;color:var(--yellow)">${p.score||0}</div>
+    </div>`;
+  }).join('');
 }
 
-/* ─── NEXT ROUND ─── */
-async function nextRound(){
-  await update(ref(db,`rooms/${roomCode}`),{
-    state:'game_selection', answers:null, votes:null, rankings:null, reveals:null,
-    currentQuestion:null, currentGame:null
-  });
+/* ═══════════════════════════════
+   AWARDS SCREEN
+═══════════════════════════════ */
+function doAwards(d){
+  stopTimer();
+  show('awards');
+  document.getElementById('awards-host-btns').style.display = isHost ? 'block' : 'none';
+
+  const players = d.players || {};
+  const stats   = d.stats   || {};
+
+  // Compute awards
+  const awards = computeAwards(players, stats);
+
+  // Winner
+  const sorted = Object.entries(players).filter(([,p])=>!p.isHost).sort((a,b)=>(b[1].score||0)-(a[1].score||0));
+  if (sorted.length > 0){
+    const [,winner] = sorted[0];
+    document.getElementById('awards-winner').innerHTML = `
+      <div class="card a-bounce" style="background:linear-gradient(135deg,rgba(245,230,66,.15),rgba(255,110,180,.1));border:2px solid var(--yellow);text-align:center;padding:28px">
+        <div style="font-size:4rem;margin-bottom:10px">${winner.emoji}</div>
+        <div style="font-size:1.8rem;font-weight:900;margin-bottom:6px">${esc(winner.name)}</div>
+        <div style="color:var(--yellow);font-size:1.1rem;font-weight:700;margin-bottom:6px">🏆 המנצח של הערב!</div>
+        <div style="font-size:1.5rem;font-weight:900;color:var(--yellow)">${winner.score||0} נקודות</div>
+      </div>`;
+  }
+
+  // Titles
+  const titleDefs = [
+    { key:'liar',    title:'השקרן המצטיין 🤥', desc:'הכי הרבה אנשים רומו', color:'a-pink',   stat:'liesDecieved' },
+    { key:'speed',   title:'המהיר ביותר ⚡',    desc:'זמן תגובה ממוצע קצר ביותר', color:'a-yellow', stat:'_speed' },
+    { key:'popular', title:'חביב הקהל ❤️',     desc:'הכי הרבה קולות בכל המשחקים', color:'a-cyan',   stat:'votesReceived' },
+    { key:'writer',  title:'הכותב הפורה 📝',   desc:'השחקן עם הכי הרבה הגשות',   color:'a-purple', stat:'submissions' },
+  ];
+
+  const titlesHTML = titleDefs.map((def, ti) => {
+    let winnerId = null;
+    let bestVal  = -Infinity;
+    Object.entries(stats).forEach(([pid, s]) => {
+      if (!players[pid] || players[pid].isHost) return;
+      let val;
+      if (def.stat === '_speed'){
+        if ((s.submissions||0) > 0) val = -((s.totalResponseMs||0) / s.submissions); // negate so lower=better
+      } else { val = s[def.stat] || 0; }
+      if (val !== undefined && val > bestVal){ bestVal = val; winnerId = pid; }
+    });
+
+    if (!winnerId || (def.stat !== '_speed' && bestVal <= 0)) return '';
+    const p = players[winnerId];
+    return `<div class="award-card ${def.color} a-award" style="animation-delay:${.2+ti*.18}s">
+      <div class="award-emoji">${p?.emoji||'😎'}</div>
+      <div style="flex:1">
+        <div style="font-size:.75rem;color:var(--muted);margin-bottom:2px">${def.desc}</div>
+        <div style="font-weight:900;font-size:1rem;margin-bottom:2px">${esc(p?.name||'?')}</div>
+        <div style="font-size:1rem;font-weight:700">${def.title}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('awards-titles').innerHTML = titlesHTML || '<p style="color:var(--muted)">אין עדיין נתונים מספיקים לתארים</p>';
+  renderLeaderboard('final-leaderboard', players);
+
+  launchConfetti('big');
 }
 
-/* ─── HOST ACTIONS ─── */
+function computeAwards(players, stats){ return {}; /* Just for future use */ }
+
+/* ═══════════════════════════════
+   NAVIGATION ACTIONS
+═══════════════════════════════ */
 async function startGameSelect(){
-  await update(ref(db,`rooms/${roomCode}`),{state:'game_selection'});
+  prevPlayerCount = -1; // reset
+  await update(ref(db, `rooms/${roomCode}`), { state:'game_selection' });
 }
 
 async function selectGame(gameType){
-  const game=GAMES[gameType];
+  const game   = GAMES[gameType];
+  const pSnap  = await get(ref(db, `rooms/${roomCode}/players`));
+  const pmap   = pSnap.val() || {};
+  const pids   = Object.keys(pmap).filter(id => !pmap[id].isHost);
+
   // Pick unused question
-  const usedSnap=await get(ref(db,`rooms/${roomCode}/usedQ`));
-  const used=usedSnap.val()?Object.keys(usedSnap.val()):[];
-  const avail=game.questions.map((_,i)=>i).filter(i=>!used.includes(`${gameType}${i}`));
-  const pool=avail.length>0?avail:game.questions.map((_,i)=>i);
-  const idx=pool[Math.floor(Math.random()*pool.length)];
-  const q={...game.questions[idx]};
+  const usedSnap = await get(ref(db, `rooms/${roomCode}/usedQ`));
+  const used     = Object.keys(usedSnap.val() || {});
+  const avail    = game.questions.map((_,i) => i).filter(i => !used.includes(`${gameType}${i}`));
+  const pool     = avail.length > 0 ? avail : game.questions.map((_,i) => i);
+  const idx      = pool[Math.floor(Math.random() * pool.length)];
+  const q        = { ...game.questions[idx] };
 
-  // Pick ranker
-  const pSnap=await get(ref(db,`rooms/${roomCode}/players`));
-  const pmap=pSnap.val()||{};
-  const pids=Object.keys(pmap).filter(id=>!pmap[id].isHost);
-  const rankerId=pids[Math.floor(Math.random()*pids.length)]||null;
-  q.rankerId=rankerId;
+  // Ranker for ranking game
+  const rankerId = gameType === 'ranking' ? (pids[Math.floor(Math.random() * pids.length)] || null) : null;
+  q.rankerId     = rankerId;
 
-  const rSnap=await get(ref(db,`rooms/${roomCode}/round`));
-  const curRound=rSnap.val()||0;
+  const rSnap    = await get(ref(db, `rooms/${roomCode}/round`));
+  const curRound = rSnap.val() || 0;
+  const timerEnd = Date.now() + (gameType === 'ranking' ? RANK_SECS : WRITE_SECS) * 1000;
 
-  const updates={
-    state:gameType==='ranking'?'rank_ranker':'writing',
-    currentGame:gameType,
-    currentQuestion:q,
-    answers:null,votes:null,rankings:null,reveals:null,
-    round:curRound+1,
-    [`usedQ/${gameType}${idx}`]:true
+  const updates = {
+    state:           gameType === 'ranking' ? 'rank_ranker' : 'writing',
+    currentGame:     gameType,
+    currentQuestion: q,
+    answers:         null,
+    votes:           null,
+    rankings:        null,
+    reveals:         null,
+    round:           curRound + 1,
+    timerEnd,
+    writeDuration:   WRITE_SECS,
+    voteDuration:    VOTE_SECS,
+    rankDuration:    RANK_SECS,
+    guessDuration:   GUESS_SECS,
+    [`usedQ/${gameType}${idx}`]: true
   };
-  for(const pid of Object.keys(pmap)) updates[`players/${pid}/hasSubmitted`]=false;
-  await update(ref(db,`rooms/${roomCode}`),updates);
+  await update(ref(db, `rooms/${roomCode}`), updates);
 }
 
-/* ─── CONFETTI ─── */
-function launchConfetti(){
-  const cols=['#f5e642','#ff6eb4','#42e8f5','#42f578','#ff9a42','#fff'];
-  for(let i=0;i<70;i++){
-    setTimeout(()=>{
-      const el=document.createElement('div');
-      el.className='confetti';
-      const sz=8+Math.random()*10;
-      el.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}vw;top:-20px;
-        background:${cols[Math.floor(Math.random()*cols.length)]};
-        border-radius:${Math.random()>.5?'50%':'2px'};
-        animation:fall ${1.5+Math.random()*2}s linear forwards`;
-      document.body.appendChild(el);
-      setTimeout(()=>el.remove(),3500);
-    },i*40);
+async function nextRound(){
+  stopTimer();
+  // When starting next round, set a new timer for voting phase
+  await update(ref(db, `rooms/${roomCode}`), {
+    state:           'game_selection',
+    answers:         null,
+    votes:           null,
+    rankings:        null,
+    reveals:         null,
+    currentQuestion: null,
+    currentGame:     null,
+    timerEnd:        null
+  });
+}
+
+async function endGame(){
+  stopTimer();
+  await update(ref(db, `rooms/${roomCode}`), { state:'awards' });
+}
+
+async function restartFromScratch(){
+  // Full reset except player scores carry a badge but zeroed for new game
+  const pSnap = await get(ref(db, `rooms/${roomCode}/players`));
+  const pmap  = pSnap.val() || {};
+  const playerReset = {};
+  Object.keys(pmap).forEach(id => {
+    playerReset[`players/${id}/score`] = 0;
+  });
+  await update(ref(db, `rooms/${roomCode}`), {
+    state:'lobby', answers:null, votes:null, rankings:null, reveals:null,
+    currentQuestion:null, currentGame:null, timerEnd:null, round:0,
+    usedQ:null, stats:null, ...playerReset
+  });
+  prevPlayerCount = -1;
+}
+
+/* ═══════════════════════════════
+   CONFETTI
+═══════════════════════════════ */
+function launchConfetti(size='medium'){
+  if (typeof confetti === 'undefined') return;
+  const defaults = { zIndex:9999, colors:['#f5e642','#ff6eb4','#42e8f5','#42f578','#ff9a42','#ffffff','#b06cff'] };
+
+  if (size === 'big'){
+    confetti({ ...defaults, particleCount:160, spread:80, origin:{y:.6}, scalar:1.1 });
+    setTimeout(() => confetti({ ...defaults, particleCount:120, spread:100, origin:{y:.5}, startVelocity:35 }), 300);
+    setTimeout(() => confetti({ ...defaults, particleCount:100, spread:70,  origin:{y:.7, x:.2} }), 600);
+    setTimeout(() => confetti({ ...defaults, particleCount:100, spread:70,  origin:{y:.7, x:.8} }), 800);
+  } else {
+    confetti({ ...defaults, particleCount:80, spread:65, origin:{y:.65} });
+    setTimeout(() => confetti({ ...defaults, particleCount:60, spread:90, origin:{y:.55, x:.3} }), 350);
+    setTimeout(() => confetti({ ...defaults, particleCount:60, spread:90, origin:{y:.55, x:.7} }), 600);
   }
+  SFX.win();
 }
 
-/* ─── EXPOSE TO HTML ─── */
-window.App={
-  createRoom,joinRoom,submitPlayer,
-  startGameSelect,selectGame,
-  submitAnswer,updateCharCount,
-  pickRank,submitRanking,
-  pickGuess,submitGuess,
-  castVote,nextRound
+/* ═══════════════════════════════
+   EXPOSE TO HTML
+═══════════════════════════════ */
+window.App = {
+  createRoom, joinRoom, submitPlayer,
+  startGameSelect, selectGame,
+  submitAnswer, updateCharCount,
+  pickRank, submitRanking,
+  pickGuess, submitGuess,
+  castVote,
+  nextRound, endGame, restartFromScratch
 };
 
-// Init
+/* ═══════════════════════════════
+   INIT
+═══════════════════════════════ */
 buildEmojiPicker();
-console.log('🎉 מסיבת שאלות ready! Player ID:', myId);
+
+// Touch unlocks audio early
+document.addEventListener('touchstart', () => SFX._ctx_get(), { once:true, passive:true });
+document.addEventListener('click',      () => SFX._ctx_get(), { once:true });
+
+console.log('🎉 מסיבת שאלות 2.0 — Player ID:', myId);
 </script>
 </body>
 </html>
